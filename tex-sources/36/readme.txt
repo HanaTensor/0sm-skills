@@ -6,7 +6,7 @@ A Supplement on Methodological Scope and Realist Foundations
 
 Author: Satoshi Hanamura
 Email: hana.tensor@gmail.com
-Date: February 11, 2026
+Date: February 11, 2026 (Version 2, revised December 2, 2026)
 
 ================================================================================
 CONTENTS
@@ -103,7 +103,7 @@ Foundational framework (connection-based physics):
    
 4. "From Curvature to Connection: Revisiting the Geometric Origin of 
    Conservation Laws" (Zenodo 2026)
-   DOI: 10.5281/zenodo.18135855
+   DOI: 10.5281/zenodo.18819682
    
 5. "Line Integrals as Fundamental Observables in Physics: A Unified Principle 
    Behind the Aharonov-Bohm Effect, Berry Phase, and Wilson Loops" 
@@ -217,6 +217,26 @@ Version 1.0 (February 11, 2026)
   - Clarifies scope boundaries and philosophical foundations
   - Distinguishes perturbative QED from non-perturbative geometric approach
   - Explicit statement of what can and cannot be derived
+
+Version 2 (December 2, 2026; original publication date February 11, 2026 retained)
+  - Correction of three mis-assigned DOIs in the section "Related Publications
+    by the Author". In Version 1 these DOIs resolved to records by other authors
+    (or to no record), not to the intended papers by the present author.
+    Each entry now cites the author's own record, matched by title:
+      * Noetherian Inversion Paradigm:
+          10.5281/zenodo.17764953 -> 10.5281/zenodo.17765244
+      * Deterministic Quantum Mechanics:
+          10.5281/zenodo.17765251 -> 10.5281/zenodo.17765439
+      * Academic Transparency:
+          10.5281/zenodo.17765261 -> 10.5281/zenodo.18636509
+    The titles of these three entries (and the one-line description of the last)
+    were corrected to match the cited records.
+  - The citation of "From Curvature to Connection" now points to its Version 2
+    (10.5281/zenodo.18819682, March 1, 2026) instead of Version 1
+    (10.5281/zenodo.18135855).
+  - No change to the scientific content, equations, results or conclusions.
+  - Version 1 (10.5281/zenodo.18603340) remains available; its three related-
+    work DOIs should not be used.
 
 ================================================================================
 ACKNOWLEDGMENTS
