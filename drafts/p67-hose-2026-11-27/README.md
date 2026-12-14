@@ -4,8 +4,8 @@
 
 ## 現在地
 
-- 草稿は **第 6 稿 ── 増補**（2026-12-14、`main.tex`・`main.pdf`、10 頁、pdflatex でエラー 0・行あふれ 0）。X 節「Supplement」を足した（変更は `CHANGES-draft6.md`）。第 5 稿は `draft5/`、第 1 稿は `draft1/` にそのまま。
-- 検算に `verify67_supplement.py`（X 節、19 項目 OK）が加わった。
+- 草稿は **第 7 稿**（2026-12-14、`main.tex`・`main.pdf`、9 頁、pdflatex でエラー 0・行あふれ 0）。第 6 稿で足した X 節「Supplement」を、レッドチーム（`REDTEAM-p67-hose.md` 末尾 S1–S10）の後に芯まで縮めた（変更は `CHANGES-draft7.md`、第 6 稿の変更は `CHANGES-draft6.md`）。第 6 稿は `draft6/`、第 5 稿は `draft5/`、第 1 稿は `draft1/`。
+- 検算に `verify67_supplement.py`（X 節）が加わった。
 - 検算 `verify67.py`（NumPy 1.x／2.x の両方で最後まで走る。1〜15）。図 `fig_hose.py` → `fig_hose.png`。
 - 著者の決定（2026-11-27）
   - **§V は (a)**：g = 2 への三つの経路（Thomas 項 #10・#15、Berry 位相 #48、輪）の関係を書き、主張を弱めた（第 4 稿）。
@@ -35,4 +35,4 @@
 1. `CHANGES-draft2.md` §4 と `REDTEAM-p67-hose.md` の「判」の行を著者に示し、決定を一件ずつもらう。
 2. 決定を `main.tex` に入れ、`verify67.py` を走らせ、pdflatex を二回。PDF の頁を目で見る。
 3. 主張を変えた箇所は、もう一度レッドチーム（材料だけを渡す）にかけてから寄託の準備へ。
-4. **第 6 稿の X 節は未だレッドチームを通していない。** 寄託の前に必ずかける。
+4. 第 6 稿の X 節はレッドチームを通した（S1–S10）。**第 7 稿は主張を縮めただけだが、寄託の前にもう一度かける。**

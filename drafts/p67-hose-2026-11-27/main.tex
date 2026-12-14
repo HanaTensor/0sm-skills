@@ -2,7 +2,7 @@
 % Paper #67 of the 0-Sphere Model series (DRAFT)
 % The Spheroidal Hose: A Kinematic Picture of the 0-Sphere Electron Consistent with Special and General Relativity
 % Author: Satoshi Hanamura (ORCID 0009-0000-2687-0918)
-% Date  : sixth draft, December 14, 2026 (supplement: Sec. X)
+% Date  : seventh draft, December 14, 2026 (supplement: Sec. X, revised after red team)
 % DOI   : [pending]
 % Verification scripts: verify67.py, verify67_supplement.py
 % ========================================
@@ -109,7 +109,7 @@ A representative element of the carried energy that moves on the hose at speed $
 The energy identity splits into an occupation layer, whose centroid is that harmonic motion, and an energy layer, whose cross term $\tfrac12\sin^2\theta$ is the energy in flight.
 At the equator the circulating half of the energy gives the angular momentum $\hbar/2$ and the magnetic moment $\mu_B$, each reduced by the Lorentz factor of the axial speed, and $g = 2$, from which that factor cancels; this ring is related to the two earlier routes of the series to $g = 2$, through the Thomas term and through a Berry phase.
 The transverse motion is a light clock carried by the axial motion; an electron at rest has the prolate hose, and for an electron accelerated along the axis the laboratory measures it contracted by the Lorentz factor; the equatorial clock at the Compton frequency reproduces the de~Broglie wavelength $h/p$; and in a static gravitational potential all lengths stay fixed locally while the observed frequencies shift by the clock factor, giving the fractional difference $5.29\times10^{-10}$ between the Earth's surface and the GPS orbit.
-A supplement treats the paths on the hose. The helix is a geodesic of the hose once a connection is admitted whose integral over the half of the hose next to a kernel fixes the equatorial angular momentum; the curvature of the photon sphere itself, coupled with strength one half, supplies such a connection without a field, since by the Gauss--Bonnet theorem each half of any spheroid carries the total curvature $2\pi$; and the equatorial angular momentum is then exactly $\hbar/2$ whenever the aspect ratio is below three. The total over the half is topological, while its apportioning along the path fixes the shape of the path; on a sphere the apportionings coincide, and the hose is the first shape on which they can be told apart.
+A supplement rewrites the paths on the hose with a connection on its surface. Coupling the grain with strength one half to the Gaussian curvature of the hose, whose total over each half is $2\pi$ by the Gauss--Bonnet theorem, makes a grain leaving a kernel turn exactly at the equator whenever the aspect ratio is below three, where its angular momentum is $\hbar/2$; on a sphere this connection is the Berry connection, on the hose the two differ, and neither carries the grain on to the other kernel.
 The paper is kinematic: how the axial speed is fixed by the anomalous magnetic moment is outside its scope.
 \end{abstract}
 
@@ -126,7 +126,7 @@ Two questions of geometry were left open by these papers. The first is why the s
 
 The present paper changes both readings. It reverses the assignment of Paper \#51: the subluminal speed belongs to the axial motion between the kernels, and the motion around the axis runs close to $c$. It replaces the internal medium of Paper \#66 by the geometry of the path: the energy in transit moves at $c$ everywhere, and the transport along the axis is slower than $c$ because the path on the hose is longer than the axis, not because an index slows the carrier. The relation $\nu = v/\lamC$ of Papers \#51 and \#66 is kept, with the speed read as the axial speed of transport (Sec.~\ref{sec:clock}); consequences of Paper \#66 that rest on the value of the index are not used here. Paper \#51 set aside a helix of uniform speed $c$ because it would discard the internal speed fixed by the anomalous magnetic moment~\cite{H51}. On the hose that speed is not discarded: it is carried by the axial projection, while the speed along the path is $c$. The present paper fixes the surface on which the helix lies.
 
-The answer proposed here is a prolate spheroid, which we call the hose (Fig.~\ref{fig:hose}). Its two semi-axes follow from one premise about the Compton wavelength (Sec.~\ref{sec:premise}). An element of energy moving on it at speed $c$ projects onto the axis as the harmonic motion of Paper \#1 (Sec.~\ref{sec:hose}). The energy identity of the series separates into two layers on the hose (Sec.~\ref{sec:identity}), and the equator of the hose carries the spin quantities (Sec.~\ref{sec:ring}). The remaining sections show that the same geometry is compatible with special relativity (Secs.~\ref{sec:clock} and~\ref{sec:sr}) and with the clock effect of general relativity (Sec.~\ref{sec:gr}). A supplement (Sec.~\ref{sec:supp}) reads the paths on the hose as geodesics with a connection, and finds that the curvature of the photon sphere fixes the equatorial angular momentum.
+The answer proposed here is a prolate spheroid, which we call the hose (Fig.~\ref{fig:hose}). Its two semi-axes follow from one premise about the Compton wavelength (Sec.~\ref{sec:premise}). An element of energy moving on it at speed $c$ projects onto the axis as the harmonic motion of Paper \#1 (Sec.~\ref{sec:hose}). The energy identity of the series separates into two layers on the hose (Sec.~\ref{sec:identity}), and the equator of the hose carries the spin quantities (Sec.~\ref{sec:ring}). The remaining sections show that the same geometry is compatible with special relativity (Secs.~\ref{sec:clock} and~\ref{sec:sr}) and with the clock effect of general relativity (Sec.~\ref{sec:gr}). A supplement (Sec.~\ref{sec:supp}) rewrites the paths on the hose with a connection on its surface, and examines the curvature of the photon sphere as such a connection.
 
 The paper is kinematic and deliberately narrow. It does not decide the value of the axial speed, which the series fixes from the anomalous magnetic moment~\cite{H10,H66}, and it treats the spin quantities at the equator only. These limits are stated in Sec.~\ref{sec:scope}. Every number in the text is reproduced by the scripts \texttt{verify67.py} and \texttt{verify67\_supplement.py} (Appendix~\ref{app:numbers}).
 
@@ -399,53 +399,53 @@ Paper \#29 described the phase accumulated along a thermal geodesic by analogy w
 \section{Supplement: Paths on the Hose and the Curvature of the Photon Sphere}
 \label{sec:supp}
 
-The sections above impose two conditions on the grain, the speed $c$ and the uniform advance of the polar angle, and obtain the helix. This supplement asks what kind of path the helix is, and what fixes the equatorial angular momentum of Sec.~\ref{sec:ring}. It keeps the particle description of Sec.~\ref{sec:premise}: the grain carries a momentum of fixed magnitude $p = E_0/2c = m_ec/2$, the energy in flight at the equator, and no field is placed in space. The interior of the photon sphere is taken to be continuous and differentiable, and the hose to be a smooth surface on it.
+The sections above impose two conditions on the grain, the speed $c$ and the uniform advance of the polar angle, and obtain the helix. This supplement rewrites paths on the hose with a connection on its surface, and asks where a grain leaving a kernel turns when the connection is the curvature of the hose itself. It keeps the particle description of Sec.~\ref{sec:premise}: the grain carries a momentum of fixed magnitude $p = E_0/2c = m_ec/2$, the energy in flight at the equator, and nothing is placed in the three-dimensional space outside the hose. The interior of the photon sphere is taken to be continuous and differentiable, and the hose to be a smooth surface on it.
 
 \paragraph{A conserved quantity.} Write the hose metric as $ds^2 = E(\theta)\,d\theta^2 + r(\theta)^2 d\phi^2$, with
 \begin{equation}
 E(\theta) = \Big(\frac{d}{2}\Big)^2\sin^2\theta + \lbar^2\cos^2\theta, \qquad r = \lbar\sin\theta .
 \label{eq:metric}
 \end{equation}
-Let the grain follow a path that is stationary for $p\int ds + \hbar\int A(\theta)\,d\phi$, where $A$ is a function of the polar angle only. Such a path is a geodesic of the hose deflected sideways by the curl of $A$, a magnetic geodesic. By the symmetry about the axis,
+Let $A(\theta)$ be a connection on the hose, a one-form $A\,d\phi$ on its surface, in the gauge $A = 0$ at kernel $A$, where it must vanish to be regular. A path that is stationary for $p\int ds + \hbar\int A\,d\phi$ is a geodesic of the hose deflected sideways by the curl of $A$. By the symmetry about the axis,
 \begin{equation}
 J_z = L_z + \hbar A(\theta), \qquad L_z = r\,p_\phi ,
 \label{eq:Jz}
 \end{equation}
-is conserved along it, where $p_\phi$ is the azimuthal component of the momentum. A grain that leaves a kernel, where $r = 0$ and $A = 0$, has $J_z = 0$, so that $|L_z| = \hbar A(\theta)$ along the whole path. Since $|p_\phi| \le p$ and $p\lbar = \hbar/2$, the path can rise only while $A(\theta) \le \tfrac12\sin\theta$; where equality holds, the whole momentum is azimuthal and the polar angle turns back. The function $A$ is not a field in space. It belongs to the grain: it records how the conserved quantity $J_z$ is apportioned along the path. By Stokes' theorem, $2\pi A(\theta)$ is the integral of the curl of $A$ over the cap of the hose between the kernel and the parallel at $\theta$.
+is conserved along it, where $p_\phi$ is the azimuthal component of the momentum. A grain that leaves the kernel has $J_z = 0$, so that $|L_z| = \hbar A(\theta)$ along the path, and $2\pi A(\theta)$ is, by Stokes' theorem, the integral of the curl of $A$ over the cap between the kernel and the parallel at $\theta$. Since $|p_\phi| \le p$ and $p\lbar = \hbar/2$, the path can rise only while $A(\theta) \le \tfrac12\sin\theta$; where equality holds, the whole momentum is azimuthal and the polar angle turns back. In particular, any path that turns at the equator has $|L_z| = p\lbar = \hbar/2$ there, whatever the connection. What a connection decides is where the grain turns, not the value $\hbar/2$.
 
-\paragraph{The helix is a magnetic geodesic.} For the helix of Sec.~\ref{sec:hose}, Eq.~\eqref{eq:phidot} gives the angular momentum at each $\theta$, and the function that makes $J_z = 0$ is
+\paragraph{The helix in this language.} For the helix of Sec.~\ref{sec:hose}, Eq.~\eqref{eq:phidot} gives the angular momentum at each $\theta$, and the connection that books it with $J_z = 0$ is
 \begin{equation}
 A_{\text{helix}}(\theta) = \frac12\sin\theta\,\sqrt{1 - \frac{\Omega^2E(\theta)}{c^2}} .
 \label{eq:Ahelix}
 \end{equation}
-This choice only books the angular momentum of the helix. What is not built in is the polar equation of motion, and it holds: integrating the magnetic geodesic with $A_{\text{helix}}$ from the kernel reproduces $\theta = \Omega t$ to $6\times10^{-6}$~rad and the harmonic projection of Eq.~\eqref{eq:vx} to $2\times10^{-7}$ for $v_p = 0.05\,c$. The helix is therefore a geodesic of the hose in the presence of $A_{\text{helix}}$. Its curl is concentrated at the kernels, where it falls as $1/r$, and vanishes at the equator; $A_{\text{helix}}$ is symmetric about the equator, so its curl reverses on the half next to kernel $B$, which acts as a sink for what kernel $A$ sources. The polar angle never stops, so there is no branch point at the equator. At the equator $|L_z| = \hbar A_{\text{helix}}(\pi/2) = \hbar/2\gamma_p$, which is Eq.~\eqref{eq:L}.
+This is a rewriting and not a result: on a surface of revolution with a connection depending on $\theta$ only, the conservation of speed and of $J_z$ already fix the polar motion wherever $\dot\theta \neq 0$, so that every path at speed $c$ with a monotone polar angle is a geodesic of the connection that books its own angular momentum. The rewriting shows two things. At the equator $|L_z| = \hbar A_{\text{helix}}(\pi/2) = \hbar/2\gamma_p$, which is Eq.~\eqref{eq:L}. And $A_{\text{helix}}$ is symmetric about the equator, so that its curl, which vanishes at the equator, has opposite signs on the two halves: a connection that carries the grain from $A$ to $B$ must reverse on the half next to $B$.
 
-\paragraph{What fixes $\hbar/2$.} The equatorial angular momentum is $\hbar A(\pi/2)$, the integral over the half of the hose next to the kernel divided by $2\pi$. It does not depend on how that total is apportioned between the kernel and the equator. Two apportionings give exactly $\hbar/2$. The first is the Berry connection of a spin one half, $A_{\text{B}} = \tfrac12(1 - \cos\theta)$, the connection behind the Berry phase of Paper \#48~\cite{H48,Berry1984}: with it, the turning condition $A_{\text{B}} = \tfrac12\sin\theta$ reads $\tan(\theta/2) = 1$, so that the grain rises exactly to the equator, where $|L_z| = \hbar/2$, $\mu = \mu_B$ and $g = 2$, whatever the axial semi-axis; only the transverse radius $r = \lbar\sin\theta$ enters. The second needs no connection placed from outside, and is described next.
+\paragraph{The Berry connection.} The Berry connection of a spin one half, $A_{\text{B}} = \tfrac12(1 - \cos\theta)$, behind the Berry phase of Paper \#48~\cite{H48,Berry1984}, turns the grain where $\tan(\theta/2) = 1$, that is, exactly at the equator, whatever the axial semi-axis; only the transverse radius $r = \lbar\sin\theta$ enters. Beyond the equator $A_{\text{B}}$ keeps growing, to $A_{\text{B}}(\pi) = 1$, so that $A_{\text{B}} > \tfrac12\sin\theta$ on the whole half next to $B$: the grain is reflected at the equator and returns to kernel $A$. It does not reach $B$.
 
 \paragraph{The curvature of the photon sphere.} For a surface of revolution the Gauss--Bonnet theorem gives the total Gaussian curvature $K$ of the cap bounded by the parallel at $\theta$~\cite{doCarmo1976},
 \begin{equation}
-\int_{\text{cap}} K\,dS = 2\pi\Big(1 - \frac{dr}{ds}\Big) .
+\int_{\text{cap}} K\,dS = 2\pi\Big(1 - \frac{dr}{ds}\Big) ,
 \label{eq:GB}
 \end{equation}
-At the equator $dr/ds = 0$, so that each half of any spheroid, of any aspect ratio, carries the total curvature $2\pi$. Coupling the grain to this curvature with strength one half,
+which is $2\pi$ at the equator, where $dr/ds = 0$. The connection proportional to this curvature, with the strength one half chosen so that its equatorial value matches $p\lbar = \hbar/2$, is
 \begin{equation}
-A_{\text{K}}(\theta) = \frac{1}{4\pi}\int_{\text{cap}} K\,dS = \frac12\Big(1 - \frac{dr}{ds}\Big),
+A_{\text{K}}(\theta) = \frac{1}{4\pi}\int_{\text{cap}} K\,dS = \frac12\Big(1 - \frac{dr}{ds}\Big).
 \label{eq:Acurv}
 \end{equation}
-gives $A_{\text{K}}(\pi/2) = \tfrac12$ and hence $|L_z| = \hbar/2$ at the equator, from the curvature of the photon sphere alone. On a sphere $dr/ds = \cos\theta$, and $A_{\text{K}}$ is the Berry connection $A_{\text{B}}$ exactly: on a sphere the Berry phase of Paper \#48 and the curvature of the surface cannot be told apart. On the hose they differ, and the grain coupled to $A_{\text{K}}$ still rises exactly to the equator. This holds for every spheroid whose aspect ratio $(d/2)/\lbar$ is below three. At the ratio three the turning condition $\sin\theta + dr/ds = 1$ is met tangentially at $\theta = 30^\circ$, and beyond it the grain turns back before the equator (at $18.5^\circ$, with $|L_z| = 0.158\,\hbar$, for the ratio $3.2$). The hose, with ratio $\pi/2$, lies inside the bound. The curvature of the hose is largest at the kernels, $K = \pi^2/4\lbar^2$, and smallest at the equator, $K = 4/\pi^2\lbar^2$, a ratio $(\pi/2)^4 = 6.09$; on a sphere every point has the same curvature and the kernels are not marked by the geometry.
+On a sphere $dr/ds = \cos\theta$, and $A_{\text{K}}$ is $A_{\text{B}}$ when the polar angle of the surface is taken as the angle of the amplitudes of Eq.~\eqref{eq:amp}; on any other spheroid the two differ. The non-trivial result is where the grain coupled to $A_{\text{K}}$ turns. The turning condition is $\sin\theta + dr/ds = 1$, which holds at the equator; for a spheroid of aspect ratio $(d/2)/\lbar$ below three it holds nowhere before, so that the grain rises exactly to the equator. This includes oblate spheroids and the hose, of ratio $\pi/2$. At the ratio three the condition is met tangentially at $\theta = 30^\circ$, and beyond it the grain turns back early (at $18.5^\circ$, with $|L_z| = 0.158\,\hbar$, for the ratio $3.2$). Like the Berry path, the curvature path is reflected at the equator and returns to kernel $A$, since $A_{\text{K}}(\pi) = 1$. The curvature of the hose is largest at the kernels, $K = \pi^2/4\lbar^2$, and smallest at the equator, $K = 4/\pi^2\lbar^2$, a ratio $(\pi/2)^4 = 6.09$.
 
-\paragraph{The same total, three apportionings.} Table~\ref{tab:apport} compares the three functions on the hose. They agree at the equator and differ between. Neither the Berry path nor the curvature path advances its polar angle uniformly: their polar angles depart from $\Omega t$ by up to $21^\circ$ and $23^\circ$, so that their axial projections are not the harmonic motion of Paper \#1. Three properties therefore cannot hold together: (i) the polar angle of the grain is the angle of the amplitudes of Eq.~\eqref{eq:amp}; (ii) the connection is the Berry connection of these amplitudes or, without a field, the curvature of the photon sphere; (iii) the polar angle advances uniformly. The helix keeps (i) and (iii); the Berry and curvature paths keep (i) and (ii). Which of these belongs to the electron is not decided here.
+\paragraph{Comparison.} Table~\ref{tab:apport} compares the three connections on the hose. They agree at the equator to within the factor $1/\gamma_p$ and differ between. The Berry and curvature paths do not advance their polar angles uniformly: before turning, they depart from a uniform advance by up to $21^\circ$ and $23^\circ$, so that their axial projections are not the harmonic motion of Paper \#1, and neither passes to the half of $B$. The helix advances uniformly and passes, but its connection is not the curvature of the hose and reverses at the equator. A connection on the hose that both arises from its geometry and carries the grain from $A$ to $B$ has not been found; the paper leaves it open.
 
 \begin{table}[t!]
 \centering
-\caption{\textbf{Three apportionings of the equatorial total on the hose}}
+\caption{\textbf{Three connections on the hose}}
 \label{tab:apport}
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{p{1.4cm}p{1.9cm}p{1.9cm}p{1.9cm}}
 \toprule
 \textbf{$\theta$} & \textbf{$A_{\text{helix}}$} & \textbf{$A_{\text{K}}$} & \textbf{$A_{\text{B}}$} \\
 \midrule
-$0.01$ & $0.00500$ & $0.00006$ & $0.00002$ \\
+$0.01$ & $0.0050$ & $0.0001$ & $0.0000$ \\
 \addlinespace[0.2cm]
 $0.30$ & $0.1477$ & $0.0503$ & $0.0223$ \\
 \addlinespace[0.2cm]
@@ -453,18 +453,18 @@ $1.00$ & $0.4203$ & $0.3108$ & $0.2299$ \\
 \addlinespace[0.2cm]
 $\pi/2$ & $0.4994$ & $0.5000$ & $0.5000$ \\
 \addlinespace[0.2cm]
+$\pi$ & $0$ & $1$ & $1$ \\
+\addlinespace[0.2cm]
 \bottomrule
 \end{tabular}
 \vspace{0.2cm}
 \begin{minipage}{0.95\columnwidth}
 \justifying\footnotesize
-$A_{\text{helix}}$ from Eq.~\eqref{eq:Ahelix} with $v_p = 0.05\,c$; $A_{\text{K}}$ from Eq.~\eqref{eq:Acurv}; $A_{\text{B}} = \tfrac12(1 - \cos\theta)$. The equatorial value of $A_{\text{helix}}$ is $1/2\gamma_p$.
+$A_{\text{helix}}$ from Eq.~\eqref{eq:Ahelix} with $v_p = 0.05\,c$, equatorial value $1/2\gamma_p$; $A_{\text{K}}$ from Eq.~\eqref{eq:Acurv}; $A_{\text{B}} = \tfrac12(1 - \cos\theta)$. A grain leaving kernel $A$ can pass a parallel only where $A \le \tfrac12\sin\theta$.
 \end{minipage}
 \end{table}
 
-\paragraph{What the spheroid adds to the sphere.} The photon sphere of the series has so far been round. Replacing it by the hose adds the following, without changing its topology. The axial and transverse lengths separate, and their ratio $\pi/2$ follows from the premise of Sec.~\ref{sec:premise}. The kernels become the points of greatest curvature. The total curvature of each half stays $2\pi$, so that a quantity fixed by that total, such as $\hbar/2$ above, is unchanged by the shape, while a quantity fixed by its apportioning, such as the shape of the path, changes. On the sphere the two kinds of quantity cannot be separated; on the hose they can. The turning of the Berry path at the equator is independent of the axial length, and the curvature path is bounded by the aspect ratio three.
-
-\paragraph{The direction of contraction.} Section~\ref{sec:sr} contracts the hose along the axis: an electron moving along it at $V = 0.7712\,c$ is measured as a sphere, and a faster one as oblate. A circulation about the axis acts in the opposite direction. An observer co-rotating at speed $v$ about the axis measures the equatorial circumference longer by $\gamma(v)$~\cite{Ehrenfest1909}, so that the hose appears less prolate to that observer, and at $\gamma(v) = \pi/2$, the same $0.7712\,c$, its semi-axes measure equal, in the spatial geometry of the rotating frame, which is not Euclidean. Whether the hose is prolate or oblate is therefore relative to the observer; which shape is to be called the rest shape depends on whether the axial or the azimuthal motion is taken as the motion of the frame, and is left open here. The grain itself moves at $c$ and has no rest frame, so an observer riding with the photon sphere has to be defined as a co-rotating frame at a subluminal speed. Because the total curvature of each half is the same for every shape, $\hbar/2$ is the same for all these observers, while the apportioning, and with it the shape of the path, depends on the observer. Whether the departure of $g$ from two can be read as such a dependence is a question for a later paper.
+\paragraph{What the spheroid adds to the sphere.} The photon sphere of the series has so far been round. Replacing it by the hose separates the axial and transverse lengths, with the ratio $\pi/2$ fixed by the premise of Sec.~\ref{sec:premise}, and makes the kernels the points of greatest curvature, without changing the topology. On a sphere the curvature connection and the Berry connection coincide; on any spheroid that is not round, the hose among them, they can be told apart, and the curvature connection then still turns the grain exactly at the equator as long as the aspect ratio stays below three.
 
 % ========================================
 % Section 11: Scope
@@ -472,14 +472,14 @@ $A_{\text{helix}}$ from Eq.~\eqref{eq:Ahelix} with $v_p = 0.05\,c$; $A_{\text{K}
 \section{Scope}
 \label{sec:scope}
 
-Three questions are deliberately left outside this paper. The first is the value of the axial speed. The series fixes it from the anomalous magnetic moment~\cite{H10,H66}; how that relation is to be read on the hose, and which of the maximum and the mean speed it fixes, is not decided here, and Eq.~\eqref{eq:nu} is stated for any $v_p$. The second is the angular momentum away from the equator: Sec.~\ref{sec:ring} evaluates the spin quantities where the energy in flight is largest, and the bookkeeping of angular momentum between the kernels and the flight over a whole passage is not treated. The third is the handedness of the helix and its relation to chirality and helicity, treated in Paper \#50~\cite{H50}. The equatorial spin quantities of Sec.~\ref{sec:ring} depend on the second question, the other results do not. The supplement of Sec.~\ref{sec:supp} holds the momentum of the grain at $m_ec/2$ along the whole path, so that the ratio $\mu_z/L_z = e/m_e$ and $g = 2$ hold at every phase; if instead the energy of the grain followed the energy in flight, $\tfrac12E_0\sin^2\theta$, a charge carried by the grain throughout would give a different average over a passage. Which reading holds is part of the second question. The choice among the three apportionings of Table~\ref{tab:apport} is also left open.
+Three questions are deliberately left outside this paper. The first is the value of the axial speed. The series fixes it from the anomalous magnetic moment~\cite{H10,H66}; how that relation is to be read on the hose, and which of the maximum and the mean speed it fixes, is not decided here, and Eq.~\eqref{eq:nu} is stated for any $v_p$. The second is the angular momentum away from the equator: Sec.~\ref{sec:ring} evaluates the spin quantities where the energy in flight is largest, and the bookkeeping of angular momentum between the kernels and the flight over a whole passage is not treated. The third is the handedness of the helix and its relation to chirality and helicity, treated in Paper \#50~\cite{H50}. The equatorial spin quantities of Sec.~\ref{sec:ring} depend on the second question; the other results, except those of the supplement, do not. The supplement of Sec.~\ref{sec:supp} holds the momentum of the grain at $m_ec/2$ along the whole path, whereas the energy in flight of Sec.~\ref{sec:identity}, $\tfrac12E_0\sin^2\theta$, vanishes at the kernels; which reading holds is part of the second question. How a grain coupled to a connection on the hose passes from the half of $A$ to the half of $B$ is also left open.
 
 % ========================================
 % Section 12: Conclusion
 % ========================================
 \section{Conclusion}
 
-One premise, that the rest energy converted into a single photon has the Compton wavelength and that this wavelength is held once along the axis and once around it, fixes the separation of the kernels at $\lamC/2$ and the transverse radius at $\lbar$, with $d = \pi\lbar$. The prolate spheroid built on these two lengths carries an element of energy at $c$ whose projection is the harmonic motion of Paper \#1. On this hose the energy identity separates into an occupation layer, whose centroid is the red line, and an energy layer, whose cross term is the energy in flight; the equator carries $\hbar/2$ and $\mu_B$, reduced by the Lorentz factor of the axial speed, and $g = 2$, from which that factor cancels, as a third route beside the Thomas term and the Berry phase; the transverse motion is a light clock; an electron at rest carries the prolate hose, and an electron accelerated along the axis carries it contracted by the Lorentz factor; its equatorial clock gives the de~Broglie wavelength; and in a gravitational potential its geometry is locally invariant while its observed rate carries the clock factor. The separation of the kernels is thereby a length that special and general relativity act on in the ordinary way, as a rest length and as the size of a clock. The helix is a geodesic of the hose with a connection whose total over each half fixes the equatorial angular momentum, and the curvature of the photon sphere supplies that total, $\hbar/2$, without a field, for every spheroid of aspect ratio below three.
+One premise, that the rest energy converted into a single photon has the Compton wavelength and that this wavelength is held once along the axis and once around it, fixes the separation of the kernels at $\lamC/2$ and the transverse radius at $\lbar$, with $d = \pi\lbar$. The prolate spheroid built on these two lengths carries an element of energy at $c$ whose projection is the harmonic motion of Paper \#1. On this hose the energy identity separates into an occupation layer, whose centroid is the red line, and an energy layer, whose cross term is the energy in flight; the equator carries $\hbar/2$ and $\mu_B$, reduced by the Lorentz factor of the axial speed, and $g = 2$, from which that factor cancels, as a third route beside the Thomas term and the Berry phase; the transverse motion is a light clock; an electron at rest carries the prolate hose, and an electron accelerated along the axis carries it contracted by the Lorentz factor; its equatorial clock gives the de~Broglie wavelength; and in a gravitational potential its geometry is locally invariant while its observed rate carries the clock factor. The separation of the kernels is thereby a length that special and general relativity act on in the ordinary way, as a rest length and as the size of a clock. In the supplement, coupling the grain to the curvature of the photon sphere with strength one half makes it turn exactly at the equator for every spheroid of aspect ratio below three, where its angular momentum is $\hbar/2$; how the grain then passes to the other kernel is left open.
 
 % ========================================
 % Appendix: Numbers
@@ -552,20 +552,20 @@ Hyperbolic length on the meridian
 & $\ln\tan(\theta/2)$, to $3\times10^{-10}$
 & Sec.~\ref{sec:hyp} \\
 \addlinespace[0.3cm]
-Helix with $A_{\text{helix}}$, $v_p = 0.05\,c$: $\theta - \Omega t$; projection; $|L_z|$ at equator
-& $6\times10^{-6}$~rad; $2\times10^{-7}$; $0.49937 = 1/2\gamma_p$
+Helix booked with $A_{\text{helix}}$, $v_p = 0.05\,c$ (integrator consistency); $|L_z|$ at equator
+& $\theta - \Omega t < 10^{-5}$~rad; $0.49937 = 1/2\gamma_p$
 & \eqref{eq:Jz}, \eqref{eq:Ahelix} \\
 \addlinespace[0.3cm]
-Berry path on the hose: turning angle; $|L_z|$; departure of $\theta$
-& $90.00000^\circ$; $0.500000$; $21.0^\circ$
+Berry path on the hose: turning angle; $|L_z|$; departure of $\theta$; beyond the turn
+& $90.00000^\circ$; $0.500000$; $21.0^\circ$; reflected to kernel $A$
 & Sec.~\ref{sec:supp} \\
 \addlinespace[0.3cm]
 Total curvature of a half (sphere; hose; ratio 3)
 & $2.000000\pi$ in each case
 & \eqref{eq:GB} \\
 \addlinespace[0.3cm]
-Curvature path on the hose: turning angle; $|L_z|$; departure of $\theta$
-& $90.00000^\circ$; $0.500000$; $23.0^\circ$
+Curvature path on the hose: turning angle; $|L_z|$; departure of $\theta$; beyond the turn
+& $90.00000^\circ$; $0.500000$; $23.0^\circ$; reflected to kernel $A$
 & \eqref{eq:Acurv} \\
 \addlinespace[0.3cm]
 Bound on the aspect ratio; ratio $3.2$
@@ -625,8 +625,6 @@ The value $v_p = 0.05\,c$ is used only as an example of a subluminal axial speed
 \bibitem{PoundRebka1960} R. V. Pound and G. A. Rebka, Jr., Apparent weight of photons, Phys. Rev. Lett. \textbf{4}, 337 (1960).
 
 \bibitem{Berry1984} M. V. Berry, Quantal phase factors accompanying adiabatic changes, Proc. R. Soc. Lond. A \textbf{392}, 45 (1984).
-
-\bibitem{Ehrenfest1909} P. Ehrenfest, Gleichf\"ormige Rotation starrer K\"orper und Relativit\"atstheorie, Phys. Z. \textbf{10}, 918 (1909).
 
 \bibitem{doCarmo1976} M. P. do Carmo, \emph{Differential Geometry of Curves and Surfaces} (Prentice-Hall, Englewood Cliffs, 1976).
 
