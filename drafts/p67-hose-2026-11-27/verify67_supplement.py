@@ -1,4 +1,4 @@
-"""Paper #67 (seventh draft, supplement, Sec. X): the hose as a magnetic geodesic and the curvature of the photon sphere.
+"""Paper #67 (eighth draft, remark of Sec. X: connections on the hose): the hose as a magnetic geodesic and the curvature of the photon sphere.
 Units hbar = m_e = c = 1, reduced Compton wavelength lbar = 1, hose semi-axes a = pi/2 (axial) and 1 (transverse).
 The grain carries momentum p = m_e c / 2 (energy E0/2 at c). Conserved J_z = L_z + A(theta) (hbar units); leaving a kernel J_z = 0.
 Requires numpy, scipy, sympy.
@@ -11,6 +11,9 @@ Requires numpy, scipy, sympy.
   S5 Gauss-Bonnet: cap integral of K = 2 pi (1 - dr/ds); hemisphere 2 pi for any spheroid; K(pole)/K(equator) = (a/lbar)^4
   S6 Curvature coupling A_curv = (1/2)(1 - dr/ds): equals Berry on the sphere; on the hose turns at the equator, |L_z| = 1/2
   S7 Bound a/lbar < 3 (tangency at theta = 30 deg in closed form); oblate spheroids also turn at the equator; projection not harmonic
+  R1 Gauss map: dr/ds = cos(nu), tan(nu) = (a/lbar) tan(theta); A_K is the spin-1/2 Berry connection along the normal
+  R2 At ratio 3 the curvature path stalls near the parallel at 30 deg (unstable circular orbit)
+  R3 Coupling 0.45 crosses the equator; momentum proportional to sin^2 cannot leave the kernel (A_K > sin^3/2)
   Any path that turns at the equator has |L_z| = p lbar = 1/2 there, whatever A is.
 """
 import numpy as np, sympy as sp
@@ -123,5 +126,18 @@ print("   theta   A_helix   A_curv   A_Berry  (hose, v_p = 0.05c)")
 for t in [0.01, 0.3, 1.0, np.pi/2]:
     print(f"   {t:5.2f}  {Ah(t):.5f}  {0.5*(1-rp(t)):.5f}  {berry(t):.5f}")
 
+print("== R1-R3 (second red team)")
+dev = max(np.max(np.abs(metric(aa)[1](tt) - np.cos(np.arctan(aa*np.tan(tt))))) for aa in [0.5, hose, 3.0] for tt in [np.linspace(0.01, 1.5, 500)])
+chk("R1 Gauss map dr/ds = cos(nu)", dev < 1e-14, f"max residual {dev:.1e}")
+E3, rp3, K3 = metric(3.0)
+sol, G = geo(3.0, lambda t: 0.5*(1 - rp3(t)), 1e-4, 12, stop_at_turn=False)
+th3 = np.degrees(sol.sol(np.linspace(3, 6, 301))[0]); thall = np.degrees(sol.sol(np.linspace(0, 12, 2401))[0])
+chk("R2 ratio 3 stalls near 30 deg, never reaches the equator", np.all(np.abs(th3 - 30) < 2) and thall.max() < 30.5,
+    f"theta in [{th3.min():.3f}, {th3.max():.3f}] deg for s in [3, 6] lbar; max {thall.max():.3f} deg up to 12 lbar (unstable orbit, numerical drift)")
+Eh, rph, Kh = metric(hose)
+sol, G = geo(hose, lambda t: 0.45*(1 - rph(t)), 1e-4, 30); sT, tt_, Lz_ = turn(sol, G)
+chk("R3 coupling 0.45 crosses the equator", tt_ > np.pi/2, f"turns at {np.degrees(tt_):.1f} deg")
+tg = np.linspace(0.01, 1.5, 2000); bad = tg[0.5*(1 - rph(tg)) > 0.5*np.sin(tg)**3]
+chk("R3 momentum ~ sin^2: forbidden near the kernel", bad.min() < 0.02 and abs(bad.max() - 1.06) < 0.01, f"A_K > sin^3/2 for theta in [{bad.min():.2f}, {bad.max():.3f}] rad")
 chk("equatorial turn gives |L_z| = p lbar = 1/2 for any A", abs(p*lb - 0.5) < 1e-15)
 print(f"\n{sum(ok)}/{len(ok)} OK")
