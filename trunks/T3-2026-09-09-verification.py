@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-幹 T3（trunks/T3-2026-09-09-detuned-kernels.md）§3 検算済み数値表の再現スクリプト。
+幹 T3（trunks/archive/T3-2026-09-09-detuned-kernels.md）§3 検算済み数値表の再現スクリプト。
 
 使い方:  python3 T3-2026-09-09-verification.py
 依存:    sympy, numpy, mpmath   （pip install sympy numpy mpmath）

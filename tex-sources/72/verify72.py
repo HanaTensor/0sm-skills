@@ -1,4 +1,4 @@
-"""verify67.py -- recomputes every number quoted in Paper #67 (structural overview).
+"""verify72.py -- recomputes every number quoted in Paper #72 (structural overview).
 Inputs: CODATA 2022 constants and measured anomalous moments; no fitted parameter."""
 import math
 h=6.62607015e-34; hb=h/(2*math.pi); c=299792458.0; e=1.602176634e-19
@@ -8,7 +8,7 @@ a={'e':1.15965218059e-3,'mu':1.16592059e-3,'p':1.79284734463}
 mass={'e':me,'mu':mmu,'p':mp,'n':mn}
 def beta_from(a_):
     gv=1+abs(a_)/math.sqrt(2); return math.sqrt(1-1/gv**2)
-a['n']=1.91304276   # series convention (verify66.py): |a_n| taken as |mu_n|/mu_N, modulus form of #62
+a['n']=1.91304276   # series convention (verify70.py): |a_n| taken as |mu_n|/mu_N, modulus form of #62
 B={k:beta_from(v) for k,v in a.items()}
 ok=True
 def chk(name,val,ref,tol):

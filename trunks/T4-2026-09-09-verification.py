@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-幹 T4（trunks/T4-2026-09-09-recoil-reporter.md）§3 検算済み数値表の再現スクリプト。
+幹 T4（trunks/archive/T4-2026-09-09-recoil-reporter.md）§3 検算済み数値表の再現スクリプト。
 
 使い方:  python3 T4-2026-09-09-verification.py
 依存:    numpy, mpmath（sympy は不要）

@@ -2,10 +2,10 @@
 
 > Repository: `HanaTensor/0sm-skills` | Last updated: 2026-09-07（カタログ本体は v9.00 / 2026-07-10 のまま）
 > **寄託済み 64 本**: #1–#65（#16 永久欠番）、Nov 2018 – Oct 2026、全て Zenodo 公開済み。本カタログはこの 64 本のみを収録する。
-> **未寄託 2 本**: #66–#67 は `tex-sources/` に原稿があり **Zenodo 未寄託・DOI 未取得**。状態は [tex-sources/OVERLEAF-MANIFEST.md](tex-sources/OVERLEAF-MANIFEST.md)。
+> **寄託状況**: **#66 は寄託済み（DOI 10.5281/zenodo.23750210）**。**#67（起草中・回転楕円体のホース）と #68–#72 は未寄託・DOI 未取得**（#67–#72 は `tex-sources/` に原稿。2026-11-13・2026-11-25・2026-11-27 に改番、対応表は [tex-sources/RENUMBER-2026-11-13.md](tex-sources/RENUMBER-2026-11-13.md)）。状態は [tex-sources/OVERLEAF-MANIFEST.md](tex-sources/OVERLEAF-MANIFEST.md)。
 > 正典: DOI は baseline の `context/doi-canonical.md`、個票は `context/papers/NNN.md`（最新 tar は `workspace-baselines/`）。
 > 壁練の入口は [wall-practice-index.md](wall-practice-index.md)。**現在地・地雷は同ファイル §0/§2 を参照。** 幹（派生議論の起点セル）は [trunks/](trunks/README.md)。
-> ⚠️ **0.040374c・レプトン臨界半径・それに基づく崩壊の説明は撤回済み**（原因＝GM/c² 脱落・保有8本）。正準値は **#10 の 0.04047c**。詳細は #67 訂正ログと wall-practice-index §2。
+> ⚠️ **0.040374c・レプトン臨界半径・それに基づく崩壊の説明は撤回済み**（原因＝GM/c² 脱落・保有8本）。正準値は **#10 の 0.04047c**。詳細は #72（旧 #67・#70・#71）訂正ログと wall-practice-index §2。
 
 ## Full Paper Catalog
 
@@ -60,7 +60,7 @@
 | 48 | 2026-03 | Geometric Origin of g = 2 in the 0-Sphere Model: U(1) Fiber Bundle and Dual-Frame Phase Decomposition | [10.5281/zenodo.19227518](https://doi.org/10.5281/zenodo.19227518) |
 | 49 | 2026-04-04 | Photon-Sphere Fragmentation as a Gravitational Mediator: Radiation-Gradient Ejection in the π-Cycle of the 0-Sphere Model | [10.5281/zenodo.19393391](https://doi.org/10.5281/zenodo.19393391) |
 | 50 | 2026-04 | Rotation from Scalar Oscillation: Emergence of Photon-Sphere Angular Momentum from Phase-Staggered Kernel Dynamics in the 0-Sphere Model | [10.5281/zenodo.19482145](https://doi.org/10.5281/zenodo.19482145) |
-| 51 | 2026-04 | Helical Trajectory, Fixed-Endpoint Line Integrals, and the Emergence of the Spacetime Metric in the 0-Sphere Model | [10.5281/zenodo.20388056](https://doi.org/10.5281/zenodo.20388056) |
+| 51 | 2026-04 | Helical Trajectory, Fixed-Endpoint Line Integrals, and the Emergence of the Spacetime Metric in the 0-Sphere Model | [10.5281/zenodo.24521440](https://doi.org/10.5281/zenodo.24521440) (v3, 2026-11-25) |
 | 52 | 2026-04 | Geometric Origin of the Weak Equivalence Principle in the 0-Sphere Model: Force Classification and the λC Cancellation Theorem in the Helical Geometry | [10.5281/zenodo.19583032](https://doi.org/10.5281/zenodo.19583032) |
 | 53 | 2026-04 | From Gravitational Mediation to Directional Force Classification: A Conceptual and Mathematical Supplement to Papers #49, #50, #51, and #52 of the 0-Sphere Model Series | [10.5281/zenodo.19616971](https://doi.org/10.5281/zenodo.19616971) |
 | 54 | 2026-04 | Maxwell Electrodynamics as a Derived Low-Energy Limit of the 0-Sphere Line-Integral Ontology | [10.5281/zenodo.19701297](https://doi.org/10.5281/zenodo.19701297) |
@@ -75,6 +75,7 @@
 | 63 | 2026-06-20 | From Line Integral to Covariant Derivative: A Reader's Map of the Bridge from the 0-Sphere Model to Riemannian Curvature | [10.5281/zenodo.20767589](https://doi.org/10.5281/zenodo.20767589) |
 | 64 | 2026-06-27 | The Square Root of the Hyperspherical Laplacian: A Geometric Foundation for Spin Two-Valuedness on S³ in the 0-Sphere Model | [10.5281/zenodo.20820646](https://doi.org/10.5281/zenodo.20820646) |
 | 65 | 2026-10-10 | From Zero and One to the Electron: Path-Connectedness, the Double Cover, and the Geometric Origin of the Quartic Energy in the 0-Sphere Model | [10.5281/zenodo.23257458](https://doi.org/10.5281/zenodo.23257458) |
+| 66 | 2026-11-14 | Subluminal Zitterbewegung and the Invariant Speed: An Internal Refractive Index for the 0-Sphere Model | [10.5281/zenodo.23750210](https://doi.org/10.5281/zenodo.23750210) |
 
 ★ = Foundational (系列全体が前提する基盤論文 9本: #1, #3, #7, #10, #13, #17, #19, #20, #24)
 
@@ -83,7 +84,7 @@
 | # | canonical | 旧版(留置) |
 |---|---|---|
 | 30 | 18819682 (v2) | 18135855 (v1) |
-| 51 | 20388056 (v2) | 19489126 (v1) |
+| 51 | 24521440 (v3) | 20388056 (v2), 19489126 (v1) |
 
 ## Corrections Log ⚠️
 
