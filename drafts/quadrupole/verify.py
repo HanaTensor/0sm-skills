@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper #69 (provisional): channels of the energy identity, recoil closure, quadrupole.
+"""Draft "quadrupole": channels of the energy identity, recoil closure, quadrupole.
 Requires numpy only."""
 import math
 import numpy as np

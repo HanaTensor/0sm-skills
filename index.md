@@ -2,10 +2,10 @@
 
 > Repository: `HanaTensor/0sm-skills` | Last updated: 2026-09-07（カタログ本体は v9.00 / 2026-07-10 のまま）
 > **寄託済み 64 本**: #1–#65（#16 永久欠番）、Nov 2018 – Oct 2026、全て Zenodo 公開済み。本カタログはこの 64 本のみを収録する。
-> **寄託状況**: **#66 は寄託済み（DOI 10.5281/zenodo.23750210）**。**#67（起草中・回転楕円体のホース）と #68–#72 は未寄託・DOI 未取得**（#67–#72 は `tex-sources/` に原稿。2026-11-13・2026-11-25・2026-11-27 に改番、対応表は [tex-sources/RENUMBER-2026-11-13.md](tex-sources/RENUMBER-2026-11-13.md)）。状態は [tex-sources/OVERLEAF-MANIFEST.md](tex-sources/OVERLEAF-MANIFEST.md)。
+> **寄託状況**: **#66 は寄託済み（DOI 10.5281/zenodo.23750210）**。**#67（From Thermal Rays to Matter Waves）は 2026-12-17 に寄託済み（DOI 10.5281/zenodo.25310866）**（`tex-sources/67/`）。**番号は寄託するときに決める**（2026-12-16 著者採用）。未寄託の草稿は [drafts/](drafts/README.md) に短い名前で置き、番号を持たない（2026-11-13・11-25・11-27 に付けた仮番号の対応は [tex-sources/RENUMBER-2026-11-13.md](tex-sources/RENUMBER-2026-11-13.md) 末尾）。
 > 正典: DOI は baseline の `context/doi-canonical.md`、個票は `context/papers/NNN.md`（最新 tar は `workspace-baselines/`）。
 > 壁練の入口は [wall-practice-index.md](wall-practice-index.md)。**現在地・地雷は同ファイル §0/§2 を参照。** 幹（派生議論の起点セル）は [trunks/](trunks/README.md)。
-> ⚠️ **0.040374c・レプトン臨界半径・それに基づく崩壊の説明は撤回済み**（原因＝GM/c² 脱落・保有8本）。正準値は **#10 の 0.04047c**。詳細は #72（旧 #67・#70・#71）訂正ログと wall-practice-index §2。
+> ⚠️ **0.040374c・レプトン臨界半径・それに基づく崩壊の説明は撤回済み**（原因＝GM/c² 脱落・保有8本）。正準値は **#10 の 0.04047c**。詳細は本ファイルの Corrections Log と wall-practice-index §2。
 
 ## Full Paper Catalog
 
@@ -76,6 +76,7 @@
 | 64 | 2026-06-27 | The Square Root of the Hyperspherical Laplacian: A Geometric Foundation for Spin Two-Valuedness on S³ in the 0-Sphere Model | [10.5281/zenodo.20820646](https://doi.org/10.5281/zenodo.20820646) |
 | 65 | 2026-10-10 | From Zero and One to the Electron: Path-Connectedness, the Double Cover, and the Geometric Origin of the Quartic Energy in the 0-Sphere Model | [10.5281/zenodo.23257458](https://doi.org/10.5281/zenodo.23257458) |
 | 66 | 2026-11-14 | Subluminal Zitterbewegung and the Invariant Speed: An Internal Refractive Index for the 0-Sphere Model | [10.5281/zenodo.23750210](https://doi.org/10.5281/zenodo.23750210) |
+| 67 | 2026-12-17 | From Thermal Rays to Matter Waves: The Hamilton Analogy, Phase and Group Indices, and the Schrödinger Envelope in the 0-Sphere Model | [10.5281/zenodo.25310866](https://doi.org/10.5281/zenodo.25310866) |
 
 ★ = Foundational (系列全体が前提する基盤論文 9本: #1, #3, #7, #10, #13, #17, #19, #20, #24)
 
@@ -88,10 +89,23 @@
 
 ## Corrections Log ⚠️
 
+> 2026-12-17: rows below the first two were copied from the corrections log of the structural-overview draft (not deposited, set aside) so that the record stays public. Vocabulary: corrected / retracted (corpus-wide) / superseded / withdrawn. First versions superseded by later ones are listed in the canonical-version table above.
+
 | Paper | Error | Correction |
 |-------|-------|-----------|
 | #10 | Ω(t) scalar (missing ê_z) | Fixed in #19 |
 | #14 | Critical radii: G/c² 欠落 → 27桁過大 | Fixed in #28 (#27 Section 7 に先行 acknowledgment) |
+| #14, #15, #17, #20, #21, #22, #23, #27, #37 | Refined speed 0.040374c, lepton critical radii and the decay account built on them (mass in kg where GM/c² belongs) | **Retracted corpus-wide**: the factor G/c² = 7.43×10⁻²⁸ m/kg was missing (ratio c²/G = 1.35×10²⁷). Canonical speed is 0.04047c of #10. #22 Δν/ν = 5.29×10⁻¹⁰ and #15 γ = 1 + a stand |
+| #1 | Quartic split justified by the Stefan–Boltzmann law, with a kernel temperature ∝ cos(θ/2) | **Superseded** as a justification by the double-cover derivation of #65; the literal temperature is **withdrawn**; the residual assumption is the radiation-gradient relation |
+| #49 (draft) | Linear motion generates angular momentum through Thomas precession in the co-moving frame | **Retracted** before publication; the published argument uses the curvature of the transport path (v × a ≠ 0) |
+| #61 | Kernel mass 336 MeV and the constituent-quark benchmark come from disjoint inputs | Not sustainable: 1 + a_p = μ_p/μ_N identically, so the two routes give the same expression; the band-level check and the reinterpretation stand (recorded in the draft *The 0-Sphere Model: A Structural Overview* (not deposited; set aside 2026-12-17)) |
+| #59 | Locking ratio of the Zitterbewegung axis ~10³⁹; ω ≈ 1.55×10²⁰ rad/s in App. B | **Corrected** (C1): 9.2×10²¹ with the terrestrial g; the quoted ω matches neither 2πν_ZB = 3.14×10¹⁹ nor 2m_ec²/ħ = 1.55×10²¹ rad/s; Coulomb locking stands (recorded in the draft *Three Tests of the Weak Equivalence Principle* (not deposited)) |
+| #58 | Chirality from da/dt = ω cos θ | **Corrected** (C2): the symbol a carries four meanings across the series (internal phase, kinematic convention, anomalous moment, kernel amplitude); on #50's definitions χ = +1 is well defined at both ejection points (recorded in the draft *Three Tests of the Weak Equivalence Principle* (not deposited)) |
+| #58, #60 | Ejection at θ = π/2 read as a chirality-degenerate point, so that the mediator is its own antiparticle | **Retracted** (C3): the same point is assigned maximal transit energy and zero velocity; the velocity convention itself remains open (recorded in the draft *Three Tests of the Weak Equivalence Principle* (not deposited)) |
+| #33, #46 | Dirac Zitterbewegung frequency ≈ 3.93×10²⁰ Hz, about 80 (or 78) times ν_ZB | **Corrected**: 2m_ec²/h = 2.471×10²⁰ Hz, a factor 49.4 above ν_ZB; the angular frequency 1.55×10²¹ rad/s in #46 is right (a division by about 4 instead of 2π). The two frequencies remain different quantities (recorded in the draft *The 0-Sphere Model: A Structural Overview* (not deposited; set aside 2026-12-17)) |
+| #43 | Dirac frequency 2m_ec²/h ≈ 1.6×10²⁰ Hz | **Corrected**: 2.471×10²⁰ Hz (recorded in the draft *The 0-Sphere Model: A Structural Overview* (not deposited; set aside 2026-12-17)) |
+| #65 | The tick T_tr = 1/ν_ZB described as one transport from A to B, and the kernel separation as λ_C = β_ZB c T_tr | **Corrected**: one cycle of the energy identity is a round trip A → B → A, so T_tr is the round-trip time and λ_C the path of one round trip; the kernels are λ_C/2 apart, as in #51. The equation and every numerical value stand (recorded in the draft *The 0-Sphere Model: A Structural Overview* (not deposited; set aside 2026-12-17)) |
+| #63 | Horizon freezing of the gravitational coupling as an observable signature | Local reading **excluded** by clock comparisons (LPI bound, a factor 10⁸); the distant-observer reading coincides with general relativity (recorded in the draft *Three Tests of the Weak Equivalence Principle* (not deposited)) |
 
 ## Zenodo Community
 

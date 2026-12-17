@@ -1,6 +1,6 @@
 # 0sm-skills — 0-Sphere Model reference repository
 
-Satoshi Hanamura の 0-Sphere Model 論文系列の参照リポジトリ。**寄託済み 65 本**（#1–#66、#16 永久欠番）＋**未寄託**（#67 は起草中、#68–#72 は未寄託。2026-11-13・2026-11-25・2026-11-27 に改番 → `tex-sources/RENUMBER-2026-11-13.md`）。
+Satoshi Hanamura の 0-Sphere Model 論文系列の参照リポジトリ。**寄託済み 66 本**（#1–#67、#16 永久欠番。最新は #67、2026-12-17、DOI 10.5281/zenodo.25310866）＋**未寄託の草稿**（`drafts/`。番号は寄託するときに決める。2026-11 に付けた仮番号の対応は `tex-sources/RENUMBER-2026-11-13.md`）。
 
 ## 現行構成（これだけ見ればよい）
 
@@ -10,6 +10,7 @@ Satoshi Hanamura の 0-Sphere Model 論文系列の参照リポジトリ。**寄
 | [SPINE.md](SPINE.md) | 壁練の背骨: 量子重力への森の地図（基礎・合格条件 C1–C7・橋 B0–B12・棚）、次の一手、開き方の型（問・Q・判・測） | **壁練で最初に読む一枚**。背骨の状態の正典 |
 | [wall-practice-index.md](wall-practice-index.md) | 壁練の台帳: §0 所在（前線・幹）・§2 地雷・発火チェーン・課題台帳 | skill `0sm-wall-practice` の fetch 先。所在と地雷の正典。更新履歴は [CHANGELOG-wall-practice.md](CHANGELOG-wall-practice.md) |
 | [trunks/](trunks/README.md) | 派生議論の起点となる自己完結セル（一幹＝一ファイル）。幹 T1–T8 と別系列 D1–D3。旧版は `trunks/archive/` | 幹本体が正典。index に内容を複製しない |
+| [drafts/](drafts/README.md) | 未寄託の草稿（短い名前で置き、番号を持たない） | 寄託したら `tex-sources/NN/` へ移す |
 | `tex-sources/NN/` | 論文 #NN の一次資料（main.tex=Zenodo清書版 / main-overleaf.tex=Overleaf原本 / overleaf/rK/=完全スナップショット / PDF / 図版 / readme。規約は [tex-sources/OVERLEAF-MANIFEST.md](tex-sources/OVERLEAF-MANIFEST.md)） | 一次資料の正典 |
 | [translations-ja/](translations-ja/README.md) | 論文の日本語訳 PDF（希望した論文だけ。`NNN_vK_ja.pdf`） | 訳は便宜用。原文が正 |
 | `workspace-baselines/` | curate workspace の完全スナップショット（最新 tar 1本で全引き継ぎ完結） | 個票・派生索引の正典 |

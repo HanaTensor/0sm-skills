@@ -6,26 +6,26 @@ in the 0-Sphere Model
 
 Author: Satoshi Hanamura
 Email: hana.tensor@gmail.com
-Date: [DATE-67]
-DOI: [DOI-68]
+Date: December 17, 2026
+DOI: 10.5281/zenodo.25310866
 
 ================================================================================
 CONTENTS
 ================================================================================
 
 This archive contains the LaTeX source file and the numerical-verification
-script for a paper of the 0-Sphere Model series (paper #68):
+script for a paper of the 0-Sphere Model series (paper #67):
 
 1. main.tex
    - Main LaTeX source file (11 pages, 1 figure drawn in TikZ, 3 tables,
-     16 references)
+     17 references)
    - Document class: REVTeX 4-2 (APS/PRB reprint format)
    - Compiler: pdfLaTeX
    - TeX Live version: 2025
-   - Appendix A reads verify68.py with \lstinputlisting, so verify68.py
+   - Appendix A reads verify67.py with \lstinputlisting, so verify67.py
      must sit in the same folder as main.tex when compiling.
 
-2. verify68.py
+2. verify67.py
    - Python 3 script that reproduces every number of the paper:
      (1) beta_ZB, 1/beta_ZB, 2/beta_ZB, lambda_C, nu_C, nu_ZB and the line
      energies 20.68 keV and 41.36 keV;
@@ -45,15 +45,22 @@ script for a paper of the 0-Sphere Model series (paper #68):
      (8) the Fourier components of cos^4(theta/2) (3/8, 1/2, 1/8) and of the
      product of two shares with unequal rates (1/4, 1/8, 1/4, 1/4, 1/8).
    - Requires Python 3 only (standard library: math, cmath).
-   - Run:  python3 verify68.py
+   - Run:  python3 verify67.py
 
-3. [PDF-67]
+3. zenodo_25310866.pdf
    - Compiled paper (11 pages).
 
-4. [RELATIONS-67]
+4. zenodo_25310866_relations.txt
    - Zenodo related-identifier list of this record (relations to earlier
      papers of the series, with reasons) and the recommended reverse
      relations.
+
+5. zenodo_25310866_ja.pdf
+   - Japanese translation of the paper (10 pages), included for reference.
+     Equations, numbers, references and the code listing are those of the
+     English original; the English text (zenodo_25310866.pdf) governs.
+   - Prepared with the language model Claude Opus 5.5 (Anthropic) at the
+     author's request.
 
 ================================================================================
 COMPILATION INSTRUCTIONS
@@ -77,7 +84,7 @@ Note: The bibliography is embedded (thebibliography); no BibTeX run is
       hyperlinks are all resolved.
 
 Alternatively, use Overleaf with the following settings:
-  - Main document: main.tex (upload verify68.py to the same folder)
+  - Main document: main.tex (upload verify67.py to the same folder)
   - Compiler: pdfLaTeX
   - TeX Live version: 2025
   - Compile mode: Normal
@@ -170,9 +177,13 @@ Results used as inputs:
 5. "Geometric Structure of Spinorial Phase Accumulation along Thermal
    Geodesics" (Zenodo 2025)
    DOI: 10.5281/zenodo.18067760
+6. "Redefining Electron Spin and Anomalous Magnetic Moment Through Harmonic
+   Oscillation and Lorentz Contraction" (Zenodo 2024)
+   DOI: 10.5281/zenodo.17764997
+   (source of beta_ZB^2 = 0.00163798087, input I1)
 
 Foundational framework (0-Sphere Model series):
-6. "A Model of an Electron Including Two Perfect Black Bodies"
+7. "A Model of an Electron Including Two Perfect Black Bodies"
    (Zenodo 2018)
    DOI: 10.5281/zenodo.16759284
 
@@ -239,12 +250,12 @@ Section IX:   Limitations
 Section X:    Conclusion
 
 Appendices:
-  A. Numbers and Their Reproduction (code listing of verify68.py)
+  A. Numbers and Their Reproduction (code listing of verify67.py)
   B. Inputs, Results and Open Items (I1-I3, R1-R7, O1-O6)
 
 Acknowledgments
 
-References (16 entries, ordered by first citation)
+References (17 entries, ordered by first citation)
 
 ================================================================================
 LICENSE AND CITATION
@@ -258,7 +269,7 @@ Recommended citation format:
   "From Thermal Rays to Matter Waves: The Hamilton Analogy, Phase and Group
    Indices, and the Schrodinger Envelope in the 0-Sphere Model,"
   Zenodo (2026).
-  https://doi.org/[DOI-68]
+  https://doi.org/10.5281/zenodo.25310866
 
 ================================================================================
 CONTACT INFORMATION
@@ -271,7 +282,7 @@ For questions, comments, or correspondence regarding this document:
 REVISION HISTORY
 ================================================================================
 
-Version 1.0 ([DATE-67])
+Version 1.0 (December 17, 2026)
   - Initial release:
   - Hamilton's analogy carried from the ray layer of the series to the wave
     layer
@@ -284,7 +295,7 @@ Version 1.0 ([DATE-67])
     the quartic energy
   - Constraints: charge dipole, Thomson scattering, momentum identity
   - Inputs, results and open items listed for citation by later papers
-  - Numerical verification script verify68.py
+  - Numerical verification script verify67.py
 
 ================================================================================
 ACKNOWLEDGMENTS
@@ -326,7 +337,7 @@ Figures:
   - Drawn in TikZ inside main.tex (no external image files)
 
 Code listings:
-  - Appendix A includes verify68.py with \lstinputlisting (listings
+  - Appendix A includes verify67.py with \lstinputlisting (listings
     package)
 
 Cross-references:
@@ -341,7 +352,7 @@ OVERLEAF PROJECT SETTINGS (RECOMMENDED)
   - Main document: main.tex
   - Compiler: pdfLaTeX
   - TeX Live version: 2025
-  - Additional file required: verify68.py (read by Appendix A); figures are
+  - Additional file required: verify67.py (read by Appendix A); figures are
     TikZ and the bibliography is embedded
 
 ================================================================================

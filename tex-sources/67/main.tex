@@ -1,10 +1,10 @@
 % ========================================
-% Paper #68 of the 0-Sphere Model series (renumbered from #67 on 2026-11-27; #67 is now the Spheroidal Hose paper, in preparation)
+% Paper #67 of the 0-Sphere Model series
 % From Thermal Rays to Matter Waves: The Hamilton Analogy, Phase and Group Indices, and the Schrodinger Envelope in the 0-Sphere Model
 % Author: Satoshi Hanamura (ORCID 0009-0000-2687-0918)
-% Date  : [DATE-67]
-% DOI   : [DOI-68]
-% Verification script: verify68.py
+% Date  : December 17, 2026
+% DOI   : 10.5281/zenodo.25310866
+% Verification script: verify67.py
 % ========================================
 % ========================================
 % Document Class and Package Setup
@@ -85,7 +85,7 @@
 \author{Satoshi Hanamura}
 \homepage{https://orcid.org/0009-0000-2687-0918}
 
-\date{\today}
+\date{December 17, 2026}
 
 % ========================================
 % Abstract
@@ -94,7 +94,7 @@
 Hamilton's analogy places classical mechanics beside geometrical optics and wave mechanics beside wave optics, and Schr\"odinger's equation was obtained by taking the step from the first pair to the second.
 The 0-Sphere model has so far stood on the first rung: internal energy transport follows thermal geodesics of an optical metric, and the accumulated internal phase is a Hamilton principal function of the arc between the two kernels.
 This paper takes the second step.
-Writing the internal wave as $A\,e^{i\mathcal{S}/\hbar}$ separates, order by order in $\hbar$, a Hamilton--Jacobi equation for the phase from a continuity equation for $A^2$ transported at the group velocity, and thereby separates two refractive indices that the series had identified: a phase index governing stationary phase and a group index governing energy transport.
+Writing the internal wave as $A\,e^{iS/\hbar}$ separates, order by order in $\hbar$, a Hamilton--Jacobi equation for the phase from a continuity equation for $A^2$ transported at the group velocity, and thereby separates two refractive indices that the series had identified: a phase index governing stationary phase and a group index governing energy transport.
 The group index $\ngr = 1/\bZB = 24.71$ does not depend on the origin of energy; the phase index of a matter wave does, taking the value $\bZB$ when the rest energy is kept and $2/\bZB$ when it is removed.
 The closure of the internal cycle on a round trip of length $\lambdaC$ fixes the ratio of the two indices of the internal carrier, not its dispersion. A body of mass $m_e$ making the round trip at $v_{\mathrm{ZB}}$ holds $0.0405$ of its de~Broglie wavelength and does not close, so that the internal carrier is not the de~Broglie wave of the electron's mass. If the carrier is taken non-dispersive in its lowest mode and its phase is counted with the internal phase $\theta$, the dynamical phase of the series accumulates $2\pi$ per round trip and the action is $J = h$; counted with the half angle $\theta/2$ of the amplitude, which carries the double cover of the spinor, the same round trip gives $J = h/2$.
 Factoring out the rest-energy frequency $\nu_C = m_ec^2/h$, which de~Broglie attached to the electron as an internal periodic phenomenon, leaves an envelope that obeys the Schr\"odinger equation, a heat equation with imaginary diffusivity $\hbar/2m_e = (\lambdaC/2)(c/2\pi)$.
@@ -350,7 +350,7 @@ T\,\nu_{\mathrm{ZB}} &\;=\; 2\pi\sqrt{3}\,\bZB \;=\; 0.44.
 \end{align}
 In general $T\nu_{\mathrm{ZB}} = 0.44\,(a/\lambdaC)^2$, which stays below one half for $a < 1.07\,\lambdaC$ and below one cycle for $a < 1.51\,\lambdaC$; the internal region, of size $\lambdaC/2$, lies well inside both bounds. A free Schr\"odinger packet of the size of the internal structure doubles its width in less than half of one internal cycle. The recurrence of the same internal envelope at every cycle, stated in Paper~\#66, is therefore not a property of the free envelope equation. A binding potential could supply recurrence, as for the coherent states of the harmonic oscillator, but the model provides no such potential for the internal transfer; the recurrence is supplied by the energy identity, which holds at every phase. The statement of Paper~\#66 that this recurrence keeps the electron localized applies to the internal tier only; the external envelope spreads.
 
-\paragraph{The Gordon decomposition.} The standard theory contains a decomposition of the same shape. The probability current of the Dirac equation is $c\,\bar{\psi}\bm{\alpha}\psi$, in which the velocity operator $c\bm{\alpha}$ with eigenvalues $\pm c$ appears, while the current of the Schr\"odinger equation is the convective current of the group velocity $\bm{p}/m_e$. Gordon~\cite{Gordon1928} showed that the Dirac current is the sum of a convective current of Schr\"odinger form and a spin current of the form $\nabla\times(\bar{\psi}\bm{\sigma}\psi)$, together with a polarization term that is a time derivative. The spin current has zero divergence and transports no net charge; it circulates within the region occupied by the electron. The two tiers of Fig.~\ref{fig:twotier} correspond to the two terms: the external envelope to the convective current, and the internal transfer to the divergence-free circulation, to which the trembling motion at $\pm c$ belongs.
+\paragraph{The Gordon decomposition.} The standard theory contains a decomposition of the same shape. The probability current of the Dirac equation is $c\,\psi^{\dagger}\bm{\alpha}\psi$, in which the velocity operator $c\bm{\alpha}$ with eigenvalues $\pm c$ appears, while the current of the Schr\"odinger equation is the convective current of the group velocity $\bm{p}/m_e$. Gordon~\cite{Gordon1928} showed that the Dirac current is the sum of a convective current of Schr\"odinger form and a spin current of the form $\nabla\times(\bar{\psi}\bm{\sigma}\psi)$, together with a polarization term that is a time derivative. The spin current has zero divergence and transports no net charge; it circulates within the region occupied by the electron. The two tiers of Fig.~\ref{fig:twotier} correspond to the two terms: the external envelope to the convective current, and the internal transfer to the divergence-free circulation, to which the trembling motion at $\pm c$ belongs.
 
 % ----------------------------------------
 % Figure 1
@@ -453,7 +453,7 @@ the line at $\omega$ splits into lines at $\omega_A$ and $\omega_B$, the line at
 \section{Consequences and Constraints}
 \label{sec:consequences}
 
-\paragraph{The momentum of the internal line.} A photon of energy $\bZB m_ec^2$ carries the momentum $\bZB m_ec$, which is the momentum of an electron moving at $v_{\mathrm{ZB}}$. The vacuum wavelength of the internal line is $c/\nu_{\mathrm{ZB}} = 59.95$~pm, and the de~Broglie wavelength of an electron with kinetic energy $(\gamma - 1)m_ec^2 = 419.0$~eV, the energy of the $\beta^2$ layer of the series, is $59.90$~pm; the difference, $8\times10^{-4}$, is the Lorentz factor. The identity holds for any $\bZB$ and does not select its value. Its content is that one quantum of the internal line carries the vacuum momentum $\bZB m_ec$ of a body of mass $m_e$ moving at the internal speed. The canonical momentum of the non-dispersive carrier of Section~\ref{sec:indices} in the internal medium is $h/\lambdaC = m_ec$, larger by the index $1/\bZB$; the two are the vacuum and medium (Minkowski) momenta of the same quantum, and which of them enters the momentum balance of a carrier that reverses its direction at a kernel is the question of the recoil closure of the internal dynamics, which is not developed here.
+\paragraph{The momentum of the internal line.} A photon of energy $\bZB m_ec^2$ carries the momentum $\bZB m_ec$, which is, up to the Lorentz factor, the momentum $\gamma\bZB m_ec$ of an electron moving at $v_{\mathrm{ZB}}$. The vacuum wavelength of the internal line is $c/\nu_{\mathrm{ZB}} = 59.95$~pm, and the de~Broglie wavelength of an electron with kinetic energy $(\gamma - 1)m_ec^2 = 419.0$~eV is $59.90$~pm; the two differ by the factor $\gamma = 1 + 8.2\times10^{-4}$. To leading order in $\bZB^2$ this kinetic energy is the $\beta^2$ layer of the series, $\tfrac12\bZB^2 m_ec^2 = 418.5$~eV. The identity holds for any $\bZB$ and does not select its value. Its content is that one quantum of the internal line carries the vacuum momentum $\bZB m_ec$ of a body of mass $m_e$ moving at the internal speed. The canonical momentum of the non-dispersive carrier of Section~\ref{sec:indices} in the internal medium is $h/\lambdaC = m_ec$, larger by the index $1/\bZB$; the two are the vacuum and medium (Minkowski) momenta of the same quantum, and which of them enters the momentum balance of a carrier that reverses its direction at a kernel is the question of the recoil closure of the internal dynamics, which is not developed here.
 
 \paragraph{The internal transfer does not oscillate the charge dipole.} If the charge of the electron moved between the kernels at the internal frequency, it would radiate as an oscillating dipole. In the quantum expression for the total emitted power, $(4/3)(e^2\omega^4/c^3)|r|^2$~\cite{Yukawa1954}, $|r|$ is a matrix element, which corresponds to half the amplitude $x_0$ of a classical oscillation. At $\omega = 2\pi\nu_{\mathrm{ZB}}$ an amplitude $x_0 = \lambdaC/4$, half the separation of the kernels, gives $1.0$~W, which would exhaust the rest energy in $8.0\times10^{-14}$~s; an amplitude $x_0 = \lambdaC/2$ gives $4.1$~W and $2.0\times10^{-14}$~s. The free electron is stable, so the internal transfer cannot carry an oscillating charge dipole. The transfer admitted by the model is one that leaves the centre of charge fixed, which is the form of the divergence-free spin current of the Gordon decomposition (Section~\ref{sec:twotier}). This sharpens the statement of Paper~\#66 that the internal transfer does not radiate~\cite{H66}.
 
@@ -529,7 +529,7 @@ m_ec^2/P &= 2.0\times10^{-14}\ \text{s},
 \end{align}
 The following script reproduces every value.
 
-\lstinputlisting{verify68.py}
+\lstinputlisting{verify67.py}
 
 % ========================================
 % Appendix B: Interface
@@ -539,7 +539,7 @@ The following script reproduces every value.
 
 \paragraph{Inputs.}
 \begin{itemize}[leftmargin=2.4em]
-\item[I1.] $\bZB^2 = 0.00163798087$ (Paper~\#10).
+\item[I1.] $\bZB^2 = 0.00163798087$ (Paper~\#10~\cite{H10}).
 \item[I2.] The phase functional $\mathcal{S} = \Sdyn + \mathcal{S}_{\mathrm{geo}}$ and the world function $\sigma_{\mathcal{S}}$ (Paper~\#51, version~3).
 \item[I3.] The internal index $n = 1/\bZB$, the round trip of length $\lambdaC$, and the discrete spectrum $0$, $\omega$, $2\omega$ (Paper~\#66).
 \end{itemize}
@@ -608,6 +608,8 @@ The conception of this paper, the framing of its questions and every decision to
 \bibitem{Heisenberg1925} W. Heisenberg, \"Uber quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen, Z. Phys. \textbf{33}, 879 (1925).
 
 \bibitem{CODATA2022} P. J. Mohr, D. B. Newell, B. N. Taylor, and E. Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. \textbf{97}, 025002 (2025).
+
+\bibitem{H10} S. Hanamura, Redefining Electron Spin and Anomalous Magnetic Moment Through Harmonic Oscillation and Lorentz Contraction (Paper \#10), Zenodo (2024), \href{https://doi.org/10.5281/zenodo.17764997}{DOI: 10.5281/zenodo.17764997}.
 
 \end{thebibliography}
 

@@ -16,3 +16,4 @@
 | ファイル | 論文 | 訳した原文の版 | 原文 DOI | 追加日 |
 |---|---|---|---|---|
 | [051_v3_ja.pdf](051_v3_ja.pdf) | #51 Helical Trajectory, Fixed-Endpoint Line Integrals, and the Emergence of the Spacetime Metric in the 0-Sphere Model | v3（2026-11-25） | 10.5281/zenodo.24521440 | 2026-11-26 |
+| [067_v1_ja.pdf](067_v1_ja.pdf) | #67 From Thermal Rays to Matter Waves: The Hamilton Analogy, Phase and Group Indices, and the Schrödinger Envelope in the 0-Sphere Model | v1（2026-12-17・寄託版。Zenodo のレコードにも `zenodo_25310866_ja.pdf` として同梱） | 10.5281/zenodo.25310866 | 2026-12-17 |
