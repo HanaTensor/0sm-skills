@@ -45,7 +45,7 @@
 | 33 | 2026-01-24 | Geometrical Confinement of Energy in the 0-Sphere Model: A Topological Mechanism Underlying Rest Mass and Zitterbewegung | [10.5281/zenodo.18356895](https://doi.org/10.5281/zenodo.18356895) |
 | 34 | 2026-01-31 | Geometrical Confinement of Energy in the 0-Sphere Model: A Topological Mechanism Underlying Rest Mass, Zitterbewegung, and Gravitational-Like Phenomena — Emergent Gravitational Dynamics Without Additional Mediators | [10.5281/zenodo.18437010](https://doi.org/10.5281/zenodo.18437010) |
 | 35 | 2026-02-07 | Detailed Exposition of the 0-Sphere Model Framework for Gravitational-Like Phenomena: Motivation, Mechanism, and Open Questions (Supplementary Note) | [10.5281/zenodo.18511664](https://doi.org/10.5281/zenodo.18511664) |
-| 36 | 2026-02-11 | On the Non-Perturbative Nature of the 0-Sphere Model and the Fine-Structure Constant: A Supplement on Methodological Scope and Realist Foundations | [10.5281/zenodo.18603340](https://doi.org/10.5281/zenodo.18603340) |
+| 36 | 2026-02-11 | On the Non-Perturbative Nature of the 0-Sphere Model and the Fine-Structure Constant: A Supplement on Methodological Scope and Realist Foundations | [10.5281/zenodo.24738269](https://doi.org/10.5281/zenodo.24738269) |
 | 37 | 2026-02-14 | Reinterpreting Gravitational Potential Energy as an Internal Line-Integral Quantity in the 0-Sphere Model | [10.5281/zenodo.18637487](https://doi.org/10.5281/zenodo.18637487) |
 | 38 | 2026-02-21 | Electron Interference from Internal Geometry: Two-Kernel SU(2) Structure, Quartic Energy Flow, and an Intrinsic Visibility Limit | [10.5281/zenodo.18718174](https://doi.org/10.5281/zenodo.18718174) |
 | 39 | 2026-02-22 | On Vacuum Energy, Integral Ontology, and the Cosmological Constant: Supplementary Note on the Logical Status of Λ in the 0-Sphere Model | [10.5281/zenodo.18727981](https://doi.org/10.5281/zenodo.18727981) |
@@ -85,6 +85,7 @@
 | # | canonical | 旧版(留置) |
 |---|---|---|
 | 30 | 18819682 (v2) | 18135855 (v1) |
+| 36 | 24738269 (v2) | 18603340 (v1) |
 | 51 | 24521440 (v3) | 20388056 (v2), 19489126 (v1) |
 
 ## Corrections Log ⚠️
