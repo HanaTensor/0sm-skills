@@ -34,5 +34,9 @@
 
 | ファイル | 論文 | 訳した原文の版 | 原文 DOI | 追加日 |
 |---|---|---|---|---|
+| [029_v1_ja.pdf](029_v1_ja.pdf) | #29 Geometric Structure of Spinorial Phase Accumulation along Thermal Geodesics | v1（2025-12-27） | 10.5281/zenodo.18067760 | 2026-11-27 |
+| [030_v2_ja.pdf](030_v2_ja.pdf) | #30 From Curvature to Connection: Revisiting the Geometric Origin of Conservation Laws | v2（2026-03-01） | 10.5281/zenodo.18819682 | 2026-11-27 |
+| [031_v1_ja.pdf](031_v1_ja.pdf) | #31 Line Integrals as Fundamental Observables in Physics: A Unified Principle Behind the Aharonov–Bohm Effect, Berry Phase, and Wilson Loops | v1（2026-01-10） | 10.5281/zenodo.18203433 | 2026-11-27 |
 | [051_v3_ja.pdf](051_v3_ja.pdf) | #51 Helical Trajectory, Fixed-Endpoint Line Integrals, and the Emergence of the Spacetime Metric in the 0-Sphere Model | v3（2026-11-25） | 10.5281/zenodo.24521440 | 2026-11-26 |
+| [066_v1_ja.pdf](066_v1_ja.pdf) | #66 Subluminal Zitterbewegung and the Invariant Speed: An Internal Refractive Index for the 0-Sphere Model | v1（2026-11-14・寄託版） | 10.5281/zenodo.23750210 | 2026-11-26 |
 | [067_v1_ja.pdf](067_v1_ja.pdf) | #67 From Thermal Rays to Matter Waves: The Hamilton Analogy, Phase and Group Indices, and the Schrödinger Envelope in the 0-Sphere Model | v1（2026-12-17・寄託版。Zenodo のレコードにも `zenodo_25310866_ja.pdf` として同梱） | 10.5281/zenodo.25310866 | 2026-12-17 |
