@@ -1,11 +1,11 @@
 # 0-Sphere Model — Master Index
 
-> Repository: `HanaTensor/0sm-skills` | Last updated: 2026-09-07（カタログ本体は v9.00 / 2026-07-10 のまま）
-> **寄託済み 64 本**: #1–#65（#16 永久欠番）、Nov 2018 – Oct 2026、全て Zenodo 公開済み。本カタログはこの 64 本のみを収録する。
-> **寄託状況**: **#66 は寄託済み（DOI 10.5281/zenodo.23750210）**。**#67（From Thermal Rays to Matter Waves）は 2026-12-17 に寄託済み（DOI 10.5281/zenodo.25310866）**（`tex-sources/67/`）。**番号は寄託するときに決める**（2026-12-16 著者採用）。未寄託の草稿は [drafts/](drafts/README.md) に短い名前で置き、番号を持たない（2026-11-13・11-25・11-27 に付けた仮番号の対応は [tex-sources/RENUMBER-2026-11-13.md](tex-sources/RENUMBER-2026-11-13.md) 末尾）。
-> 正典: DOI は baseline の `context/doi-canonical.md`、個票は `context/papers/NNN.md`（最新 tar は `workspace-baselines/`）。
-> 壁練の入口は [wall-practice-index.md](wall-practice-index.md)。**現在地・地雷は同ファイル §0/§2 を参照。** 幹（派生議論の起点セル）は [trunks/](trunks/README.md)。
-> ⚠️ **0.040374c・レプトン臨界半径・それに基づく崩壊の説明は撤回済み**（原因＝GM/c² 脱落・保有8本）。正準値は **#10 の 0.04047c**。詳細は本ファイルの Corrections Log と wall-practice-index §2。
+> Repository: `HanaTensor/0sm-skills` | Last updated: 2026-12-29（年末の棚卸しで、この冒頭を表の中身に合わせた。表の最後の追加は 2026-12-17 の #67）
+> **寄託済み 66 本**: #1–#67（#16 永久欠番）、Nov 2018 – Dec 2026、全て Zenodo 公開済み。本カタログはこの 66 本を収録する。最新は **#67 From Thermal Rays to Matter Waves**（2026-12-17、DOI 10.5281/zenodo.25310866、`tex-sources/67/`）。
+> **番号は寄託するときに決める**（2026-12-16 著者採用）。未寄託の草稿は [drafts/](drafts/README.md) に短い名前で置き、番号を持たない（2026-11-13・11-25・11-27 に付けた仮番号の対応は [tex-sources/RENUMBER-2026-11-13.md](tex-sources/RENUMBER-2026-11-13.md) 末尾）。
+> **DOI はこの表が最新**（2026-12-29）。curate の baseline（`workspace-baselines/` の v9.00）の `context/doi-canonical.md` と個票 `context/papers/NNN.md` は **2026-07-10 時点で止まっている**（#64 まで。#36 は v1、#51 は v2 の DOI のまま、#65–#67 は無い）。食い違うときは、この表と Zenodo の実物に合わせる。
+> 壁練の入口は [SPINE.md](SPINE.md) と [wall-practice-index.md](wall-practice-index.md)。**地雷は後者の §2。** 幹（派生議論の起点セル）は [trunks/](trunks/README.md)。
+> ⚠️ **0.040374c・レプトン臨界半径・それに基づく崩壊の説明は撤回済み**（原因＝GM/c² 脱落）。**撤回の対象は 9 本**（下の Corrections Log の行）で、うち**数値 0.040374c を持つのは 8 本**（#14・#15・#17・#20・#22・#23・#27・#37）。**#21 は数値を持たず、#14 の臨界半径による崩壊の説明を引いている**（2026-12-29 に原文で確認）。正準値は **#10 の 0.04047c**。詳細は本ファイルの Corrections Log と wall-practice-index §2。
 
 ## Full Paper Catalog
 
