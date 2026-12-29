@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-SESSION-2026-10-31-nucleon-five-term-verification.py
-====================================================
-〔max探索｜2026-10-31｜Opus 5.5・Effort = Max〕
+verify.py ── 草稿「核子の五項」（nucleon-five-term）の検算
+==========================================================
+本文の代数と、本文・表に出てくる計算値を再計算する。sympy / mpmath を使う。
+各項目は値と OK / NG を印字し、NG が一つでもあれば終了コード 1 で終わる。
+測定値（格子 QCD、CODATA、PDG、干渉計）は、引用した文献の値を定数として入れてある。
+図は make_figure.py が描く。
+もとは 2026-10-31 の壁練の検算スクリプト。2026-12-29 に χQCD の値を出版版に直し、
+H11 の標準偏差、H12 の占有の和、H16 の P4、H17 を足した。
 
-2026-10-31 の壁練「核子への五項モデル ── (cos² + sin²)ⁿ = 1 の鎖と QCD への接点」
-（trunks/SESSION-2026-10-31-nucleon-five-term.md）の検算をすべて一つにまとめた再現
-スクリプト。sympy / mpmath を使う。各項目は値と OK / NG を印字する。
-
-記号（幹 T1 の T1.1）: 占有層 c = 𝒯_A = cos²(θ/2), s = 𝒯_B = sin²(θ/2), c + s = 1。
+記号: 占有層 c = 𝒯_A = cos²(θ/2), s = 𝒯_B = sin²(θ/2), c + s = 1。
 差 D = c − s = cos θ。電子の恒等式 E2: c² + 2cs + s² = 1（TPE_A = c², KE = 2cs, TPE_B = s²）。
 θ は内部時間（README §0.1）。位相平均は θ ∈ [0, 2π) の一様平均。
 
@@ -18,7 +19,7 @@ SESSION-2026-10-31-nucleon-five-term-verification.py
   H3  三つの置き場の恒等式を二乗して M = m₁ + m₂ で束ねる（中央の節 ＝ KE² ＋ 2·TPE_A·TPE_B）
   H4  節 N・継ぎ目 L の閉じた形（D の式）と、二つの読み P4 = E², C5 = TPE + KE·E、二つの系列
   H5  位相平均と 3:1
-  H6  倍音（端の差の調和性 ＝ T1.9 の第二規準）
+  H6  倍音（端の差の調和性）
   H7  力学の読み（位置に依る慣性）
   H8  赤道 θ = π/2 の値
   H9  T1.24 の D₀ = 1/γ に #61 の γ_p を入れた値（読み）
@@ -26,13 +27,18 @@ SESSION-2026-10-31-nucleon-five-term-verification.py
   H11 look-elsewhere（QCD の数との 5% 一致は偶然でいくつ出るか）
   H12 中性子の寿命をうなり（T1.6）と読むのに要る離調
   H13 旧 K7 の異議（中央二項は A↔B で移り合う）の再読
-  H14 端の節を二光束と読む可視度（T1.8）と中性子干渉計のコントラスト
+  H14 端の節を二光束と読む可視度と中性子干渉計のコントラスト
+  H15 半角の冪と全角の sin² による書き方、倍角展開（表 I）
+  H16 振幅の円の上での項の対称性（C5 と P4）
+  H17 境界の応力と、本文に引くそのほかの数値
 
-実行:  python3 -I SESSION-2026-10-31-nucleon-five-term-verification.py
+実行:  python3 -I verify.py
 """
 from itertools import combinations, product
 import math
 import random
+import statistics
+import sys
 
 import mpmath as mp
 import sympy as sp
@@ -273,7 +279,7 @@ def fourier(expr, nmax=5):
 fE, fP = fourier(E2[0] - E2[2]), fourier(P4[0] - P4[4])
 print("    E2・C5 の端の差 TPE_A − TPE_B:", fE)
 print("    P4     の端の差 c⁴ − s⁴      :", fP)
-check("C5 の端の差は純粋な cos θ（T1.9 の調和性を保つ）", fE == {1: 1})
+check("C5 の端の差は純粋な cos θ", fE == {1: 1})
 check("P4 の端の差は (7/8)cos θ + (1/8)cos 3θ（a₃/a₁ = 1/7）", fP == {1: sp.Rational(7, 8), 3: sp.Rational(1, 8)})
 fPl, fCl = fourier(P4[1] - P4[3]), fourier(C5[1] - C5[3])
 print("    継ぎ目の差 P4:", fPl, " C5:", fCl)
@@ -342,8 +348,8 @@ for vv in (P4n, C5n, [float(t) for t in eqP], [float(t) for t in eqC]):
             vals.add(round(sum(vv[q] for q in cmb), 9))
 vals.update([0.6, 0.4, 1/3, 2/3])
 vals = sorted(z for z in vals if 0.02 < z < 0.98)
-QCD = {  # 値（出典は SESSION 文書 §5）
-    "χQCD18 クォーク凝縮": 0.09, "χQCD18 クォークのエネルギー": 0.33, "χQCD18 グルーオン場のエネルギー": 0.37,
+QCD = {  # χQCD18 は出版版 PRL 121, 212001 の抄録の値（arXiv 版の抄録は 33・37）
+    "χQCD18 クォーク凝縮": 0.09, "χQCD18 クォークのエネルギー": 0.32, "χQCD18 グルーオン場のエネルギー": 0.36,
     "χQCD18 異常項": 0.23, "ETMC20 <x>_q": 0.618, "ETMC20 <x>_g": 0.427, "HPS24 A_q(0)": 0.510,
     "HPS24 A_g(0)": 0.501, "ETMC20 ΔΣ": 0.382, "ETMC20 J_g/(1/2)": 0.374, "漸近 <x>_g n_f=3": 16/25,
     "漸近 <x>_g n_f=4": 16/28, "漸近 <x>_g n_f=5": 16/31, "トレース部分": 0.25,
@@ -352,20 +358,24 @@ tol = 0.05
 hits = [(k, q, z) for k, q in QCD.items() for z in vals if abs(z - q) / q <= tol]
 hit_t = {k for k, _, _ in hits}
 random.seed(20261031)
-R, mh, mt = 2000, 0, 0
+R, mh, mt, each = 2000, 0, 0, []
 for _ in range(R):
     rv = [random.uniform(0.02, 0.98) for _ in vals]
     hh = [(q, z) for q in QCD.values() for z in rv if abs(z - q) / q <= tol]
     mh += len(hh)
+    each.append(len(hh))
     mt += len({q for q, _ in hh})
 print(f"    模型側の分率 {len(vals)} 個 × QCD の数 {len(QCD)} 個 → 5% 以内の一致 {len(hits)} 組、当たった的 {len(hit_t)}/{len(QCD)}")
-print(f"    同数の一様乱数で: 一致 {mh/R:.1f} 組、当たる的 {mt/R:.1f}/{len(QCD)}（2000 回の平均）")
-check("一致の数は偶然の期待値と同程度（数値の一致は証拠にならない）", len(hit_t) >= mt / R - 1)
+print(f"    同数の一様乱数で: 一致 {mh/R:.1f} 組（標準偏差 {statistics.stdev(each):.1f}）、当たる的 {mt/R:.1f}/{len(QCD)}（2000 回の平均）")
+check("一致の組の数は乱数の平均から標準偏差の 2 倍以内（有意な超過ではない）", abs(len(hits) - mh / R) < 2 * statistics.stdev(each))
 c5mid = float(av["C5"][2])
 print(f"    例: C5 の中央の節の平均 3/32 = {c5mid:.4f} と χQCD18 のクォーク凝縮 0.09(2) ── この程度の一致は偶然で出る")
 
 # ------------------------------------------------------------------------- H12
-print("H12 中性子の寿命をうなりの包絡線（T1.6）と読むのに要る離調")
+print("H12 離調した二核の占有の和と、中性子の寿命をうなりと読むのに要る離調")
+wA, wB, tm = sp.symbols('omega_A omega_B t', positive=True)
+check("cos²(ω_A t/2) + sin²(ω_B t/2) = 1 + ½(cos ω_A t − cos ω_B t)",
+      sp.simplify((sp.cos(wA*tm/2)**2 + sp.sin(wB*tm/2)**2 - 1 - (sp.cos(wA*tm) - sp.cos(wB*tm))/2).rewrite(sp.exp).expand()) == 0)
 hbar = 6.582119569e-22                  # MeV s
 m_n, m_p = 939.56542194, 938.27208943   # MeV（CODATA 2022）
 tau_n = 878.4                           # s（PDG 2024、ボトル法の平均）
@@ -374,7 +384,7 @@ need = 2*math.pi / (omega*tau_n)
 have = (m_n - m_p) / m_n
 print(f"    要る Δω/ω = {need:.3e}、(m_n − m_p)/m_n = {have:.3e}、開き 10^{math.log10(have/need):.1f}")
 print(f"    質量差をうなりと読むと周期 {2*math.pi/(have*omega):.3e} s（実測 τ_n = {tau_n} s）")
-check("23 桁以上外れる（T1.6 の μ と同じ型で閉じる）", math.log10(have/need) > 23)
+check("23 桁以上外れる", math.log10(have/need) > 23)
 
 # ------------------------------------------------------------------------- H13
 print("H13 旧 K7 の異議: (c+s)³ の中央二項は A↔B で互いに移る ── 鎖では継ぎ目どうしが移るのが当然")
@@ -383,15 +393,14 @@ check("P3 の中央二項 3c²s ↔ 3cs²、P4・C5 の継ぎ目 4c³s ↔ 4cs³
       swap(3*cc**2*ss) == 3*cc*ss**2 and swap(P4c[1]) == P4c[3] and swap(C5c[1]) == C5c[3])
 
 # ------------------------------------------------------------------------- H14
-print("H14 端の節を二光束と読んだ可視度 V = 2√(I_A I_B)/(I_A + I_B)（T1.8）の位相平均")
+print("H14 端の節を二光束と読んだ可視度 V = 2√(I_A I_B)/(I_A + I_B)の位相平均")
 cA = lambda t: (1 + mp.cos(t)) / 2
 sB = lambda t: (1 - mp.cos(t)) / 2
 V2 = mp.quad(lambda t: 2*cA(t)*sB(t) / (cA(t)**2 + sB(t)**2), [0, mp.pi/2, mp.pi, 3*mp.pi/2, 2*mp.pi]) / (2*mp.pi)
 V4 = mp.quad(lambda t: 2*cA(t)**2*sB(t)**2 / (cA(t)**4 + sB(t)**4), [0, mp.pi/2, mp.pi, 3*mp.pi/2, 2*mp.pi]) / (2*mp.pi)
 print(f"    E2・C5（端 ＝ TPE）: <V> = {mp.nstr(V2, 12)}（√2 − 1 = {mp.nstr(mp.sqrt(2) - 1, 12)}）")
 print(f"    P4（端 ＝ c⁴, s⁴）  : <V> = {mp.nstr(V4, 12)}")
-print("    中性子干渉計の実測コントラスト: 0.92（Huber ら 2024）、0.90（Heacock ら 2018、焼鈍後）")
-print("    参考（電子）: Mach–Zehnder 干渉計の可視度 0.62（Ji ら 2003）── #38 は √2 − 1 を「普遍」と書く")
+print("    中性子干渉計の実測コントラスト: 0.92（Huber ら 2024）")
 check("<V> は C5 で √2 − 1、P4 で 0.2346 ── どちらも 0.92 の半分未満",
       abs(V2 - (mp.sqrt(2) - 1)) < mp.mpf('1e-20') and abs(V4 - mp.mpf('0.2346')) < 5e-5 and V2 < 0.46)
 
@@ -419,26 +428,65 @@ check("中央の主項は偶数倍角だけ（周期 π、2ω）、端と渡り�
 # ------------------------------------------------------------------------- H16
 print("H16 振幅平面（φ = θ/2）での主項の位置と対称性 ── 分数電荷に要る 1/3 周（ℤ₃）が無い")
 ph = sp.symbols('phi', real=True)
-C5phi = [t.subs(th, 2 * ph) for t in C5]
+PHI = {"C5": [t.subs(th, 2 * ph) for t in C5], "P4": [t.subs(th, 2 * ph) for t in P4]}
 ANGP = [mp.mpf(k) / 11 for k in (1, 4, 6, 9, 13, 17, 20)]
 
 
-def set_invariant(shift_fn):
+def set_invariant(terms, shift_fn):
     """項の集合が φ の変換で自分自身に写るか（各項の像が集合のどれかと一致）"""
-    fs = [sp.lambdify(ph, f, 'mpmath') for f in C5phi]
-    gs = [sp.lambdify(ph, shift_fn(f), 'mpmath') for f in C5phi]
+    fs = [sp.lambdify(ph, f, 'mpmath') for f in terms]
+    gs = [sp.lambdify(ph, shift_fn(f), 'mpmath') for f in terms]
     return all(any(max(abs(g(a) - f(a)) for a in ANGP) < mp.mpf('1e-25') for f in fs) for g in gs)
 
 
-check("φ → φ + π/2（A↔B）と φ → −φ で項の集合は不変（二面体群 D₄）",
-      set_invariant(lambda f: f.subs(ph, ph + sp.pi / 2)) and set_invariant(lambda f: f.subs(ph, -ph)))
-check("φ → φ + 2π/3（1/3 周）では不変でない ── 分数電荷 e/3 の弧を主項の間に置けない",
-      not set_invariant(lambda f: f.subs(ph, ph + 2 * sp.pi / 3)))
-peaks = sorted({round(float(mp.findroot(sp.lambdify(ph, sp.diff(C5phi[2], ph), 'mpmath'), x0)), 6)
-                for x0 in (0.7, 2.3, 3.9, 5.5)})
-print(f"    中央の主項 KE² の極大 φ = {peaks}（π/4 の奇数倍、1/8 周ごとに主項が並ぶ）")
-check("主項の極大は φ = 0, π/4, π/2, …（1/8 周の格子）",
-      all(abs(p / (math.pi / 4) - round(p / (math.pi / 4))) < 1e-6 for p in peaks))
+for name, terms in PHI.items():
+    check(f"{name}: φ → φ + π/2（A↔B）と φ → −φ で項の集合は不変",
+          set_invariant(terms, lambda f: f.subs(ph, ph + sp.pi / 2)) and set_invariant(terms, lambda f: f.subs(ph, -ph)))
+    check(f"{name}: φ → φ + 2π/3（1/3 周）では不変でない",
+          not set_invariant(terms, lambda f: f.subs(ph, ph + 2 * sp.pi / 3)))
+    # 主項の最大の位置: 細かい格子の上で最大値をとる点を数える
+    grid = [mp.pi * k / 360 for k in range(720)]
+    where = set()
+    for q in (0, 2, 4):
+        f = sp.lambdify(ph, terms[q], 'mpmath')
+        v = [f(g) for g in grid]
+        top = max(v)
+        where |= {k for k, val in enumerate(v) if top - val < mp.mpf('1e-25')}
+    print(f"    {name} の主項が最大になる φ（度）:", sorted(k / 2 for k in where))
+    check(f"{name}: 主項の最大は φ = 0, π/4, π/2, …（1/8 周の格子）", where == {90 * k for k in range(8)})
+
+# ------------------------------------------------------------------------- H17
+print("H17 境界の応力と、本文に引くそのほかの数値")
+KEth = E2[1]
+check("S = −2∫T^ii: 核が物質（遅い極限）なら平均 −1/2、位相ごとに −sin²θ",
+      -2 * avg(KEth) == -sp.Rational(1, 2) and sp.simplify(-2 * KEth + sp.sin(th)**2) == 0)
+check("核も輻射なら ∫T^ii = 全エネルギーで −2、比は 4", -2 * avg(sum(E2)) == -2 and -2 * avg(sum(E2)) / (-2 * avg(KEth)) == 4)
+x_ = sp.symbols('x_')
+alt = lambda u_: u_[0]**4 + u_[1]**4 + 3*u_[0]*u_[1] + u_[0]**3*u_[1] + u_[0]*u_[1]**3
+check("c⁴ + s⁴ + 3cs + c³s + cs³ = 1（交互でない例）", sp.expand(alt((x_, 1 - x_))) == 1)
+psum = {0: sp.Integer(2), 1: sp.Integer(1)}          # c^k + s^k を x = cs で表す（c + s = 1）
+for k in range(2, 7):
+    psum[k] = sp.expand(psum[k - 1] - x_ * psum[k - 2])
+check("定理の証明の冪和: p₂ = 1 − 2x, p₄ = 1 − 4x + 2x², p₆ = 1 − 6x + 9x² − 2x³",
+      psum[2] == 1 - 2*x_ and sp.expand(psum[4] - (1 - 4*x_ + 2*x_**2)) == 0
+      and sp.expand(psum[6] - (1 - 6*x_ + 9*x_**2 - 2*x_**3)) == 0)
+sols = []
+for p in (1, 2, 3):
+    for q in (1, 2):
+        rest = sp.Poly(sp.expand(1 - psum[2*p] - 2*p*x_*psum[2*q]), x_)
+        if all(e == 2 for (e,), v_ in rest.terms() if v_ != 0):
+            sols.append((p, q, int(rest.coeff_monomial(x_**2))))
+check(f"証明の場合分け: 残るのは (p, r, m) = (1,1,4), (2,1,6)（得: {sols}）", sols == [(1, 1, 4), (2, 1, 6)])
+m0 = m_p / g_p
+hbarc = 197.3269804                      # MeV fm
+print(f"    m_p/γ_p = {m0:.2f} MeV、ħ/(m₀c) = {hbarc/m0:.4f} fm、振幅の角 θ/2 = {math.degrees(math.acos(D0))/2:.2f}°")
+check("336 MeV、0.59 fm、34.5°", round(m0) == 336 and round(hbarc/m0, 2) == 0.59 and round(math.degrees(math.acos(D0))/2, 1) == 34.5)
+mu_n, mu_p = -1.91304276, 2.79284734463  # CODATA 2022（核磁子）
+check(f"m_n − m_p = {m_n - m_p:.3f} MeV、μ_n/μ_p = {mu_n/mu_p:.3f}", round(m_n - m_p, 3) == 1.293 and round(mu_n/mu_p, 3) == -0.685)
+check("Δ(1232) は核子の 293 MeV 上", round(1232 - (m_n + m_p)/2) == 293)
+D_q, D_g, D_tot = -1.30, -2.57, -3.87    # Hackett ら 2024、双極子
+check("D 項: クォーク + グルーオン = 全体（双極子）", abs(D_q + D_g - D_tot) < 1e-9)
 
 print("=" * 78)
 print("全項目:", "OK" if all(ALL_OK) else "NG あり", f"（{sum(ALL_OK)}/{len(ALL_OK)}）")
+sys.exit(0 if all(ALL_OK) else 1)

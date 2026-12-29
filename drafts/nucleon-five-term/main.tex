@@ -1,20 +1,8 @@
 % =============================================================================
-% Draft "nucleon-five-term" (0-Sphere model corpus) — structural short note. Not deposited; the series number is assigned at deposit (author, 2026-12-16).
-% STATUS (2026-10-31): drafted from trunk T1 (T1.26–T1.31, K17–K19) and the
-%   working record trunks/SESSION-2026-10-31-nucleon-five-term.md.
-%   〔max探索｜2026-10-31｜Opus 5.5・Effort = Max〕
-%   Not deposited. Number #68 assigned by the author (2026-10-31), renumbered
-%   #68 -> #69 (2026-11-13: via #69) -> #70 (2026-11-25) -> #71 (2026-11-27); the deposit
-%   order relative to #67/#68/#69/#70 (all pending) is the author's decision.
-% PENDING:
-%   - Sec. IV D (visibility): revised 2026-10-31 after the re-examination
-%     (trunks/SESSION-2026-10-31-visibility-bound.md) and the author's stance
-%     (trunk T1 2026-10-31b, K2): sqrt2-1 = value for uniform internal phase;
-%     phase bias by the splitter left open (mechanism pending). The correction
-%     notice for #38 itself is still to be written.
-% REPRODUCTION: python3 -I verify71.py  (47 checks, H1–H16; same as
-%   trunks/SESSION-2026-10-31-nucleon-five-term-verification.py)
-% FIGURE: fig_five_terms.png (= trunks/SESSION-2026-10-31-nucleon-five-term.png)
+% Draft "nucleon-five-term" (0-Sphere model corpus): structural short note.
+% Not deposited; the series number is assigned at deposit.
+% REPRODUCTION: python3 -I verify.py   (all checks, H1-H17)
+% FIGURE:       python3 make_figure.py (writes fig_five_terms.png)
 % =============================================================================
 \documentclass[%
  reprint, amsmath,amssymb, aps, prb, ]{revtex4-2}
@@ -39,7 +27,7 @@
 \emergencystretch=1em
 \hyphenpenalty=3000
 \exhyphenpenalty=3000
-\flushbottom
+\raggedbottom
 % マイクロタイポグラフィ
 \usepackage[final]{microtype}
 \usepackage{ragged2e}  % for \justifying command
@@ -57,35 +45,6 @@
     {-1em}%                          後 (負値で run-in 維持)
     {\normalfont\normalsize\itshape}}
 \makeatother
-% Code listings with syntax highlighting
-\usepackage{listings}
-\usepackage{xcolor}
-% 色定義 (薄いブルー系 - 学術論文向け)
-\definecolor{backcolour}{rgb}{0.96,0.97,0.98}
-\definecolor{deepblue}{rgb}{0,0,0.5}
-\definecolor{deepgreen}{rgb}{0,0.5,0.3}
-\definecolor{deepgray}{rgb}{0.4,0.4,0.4}
-\definecolor{stringcolor}{rgb}{0.2,0.4,0.6}
-% Pythonスタイル定義
-\lstdefinestyle{pythonstyle}{
-    backgroundcolor=\color{backcolour}, commentstyle=\color{deepgreen}\itshape, keywordstyle=\color{deepblue}\bfseries, numberstyle=\tiny\color{deepgray}, stringstyle=\color{stringcolor}, basicstyle=\ttfamily\footnotesize, breakatwhitespace=false, breaklines=true, captionpos=b, keepspaces=true, numbers=left, numbersep=5pt, showspaces=false, showstringspaces=false, showtabs=false, tabsize=2, language=Python, frame=single, rulecolor=\color{deepgray} }
-\lstset{style=pythonstyle}
-% Internal phase notation
-\newcommand{\iphase}{\theta}  % internal geometric phase = ωt/2
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta, calc, 3d, shadings, positioning, decorations.pathmorphing}
-% --- Custom Macros ---
-\newcommand{\omZB}{\omega_{\text{ZB}}}
-\newcommand{\EphS}{E_{\text{ph}}}
-\newcommand{\Egrad}{\Delta E_{\text{AB}}}
-% Fundamental 1-form
-% \newcommand{\Pi}{\boldsymbol{\Pi}}
-% Field strength 2-form
-\newcommand{\FF}{\mathbf{F}}
-% Open Wilson line
-\newcommand{\WL}{\mathcal{W}}
-% Hodge dual
-\newcommand{\hodge}{\star}
 
 \begin{document}
 
@@ -94,19 +53,19 @@
 \author{Satoshi Hanamura}
 \email{hana.tensor@gmail.com}
 
-\date{October 31, 2026}
+\date{December 29, 2026}
 
 \begin{abstract}
-The 0-Sphere model writes the rest energy of the electron as the identity $\cos^4(\theta/2)+\sin^4(\theta/2)+\tfrac12\sin^2\theta=1$, assigning the two fourth-power terms to the thermal potential energies of two kernels and the cross term to the kinetic energy of the photon sphere that carries energy between them.
+The 0-Sphere model divides the internal energy of the electron by the identity $\cos^4(\theta/2)+\sin^4(\theta/2)+\tfrac12\sin^2\theta=1$, assigning the two fourth-power terms to the thermal potential energies of two kernels and the cross term to the kinetic energy of the photon sphere that carries energy between them.
 We ask whether the same construction can be extended to the nucleon by an identity with three principal terms and two linking terms between them.
-All identities $\sum a_{ij}\cos^{2i}(\theta/2)\sin^{2j}(\theta/2)=1$ with positive integer coefficients form a finite set at each degree; we enumerate them up to the twelfth power.
-Requiring symmetry under exchange of the kernels and a strict alternation of principal (even--even) and linking (odd--odd) terms leaves exactly two five-term identities.
+All identities $\sum a_{ij}\cos^{2i}(\theta/2)\sin^{2j}(\theta/2)=1$ with positive integer coefficients form a finite set at each degree; we enumerate them completely up to the eighth power and search the symmetric ones of even degree up to the twelfth.
+Requiring symmetry under exchange of the kernels and a strict alternation of principal (even--even) and linking (odd--odd) terms leaves exactly two five-term identities up to the twelfth power.
 One, P4, is the square of the electron identity and coincides with the completeness relation of a spin-2 coherent state; the other, C5, keeps the two kernels of the electron unchanged and resolves only the carrier term, $\mathrm{KE}\to\mathrm{KE}\,(\mathrm{TPE}+\mathrm{KE})$, giving a third principal term $\mathrm{KE}^2$ and two kernel--carrier links.
-The chain has two links rather than three because the end-to-end interference carries the same index as the middle term and is absorbed into it, and identities containing odd powers such as $\cos^6$ cannot support a symmetric chain because half-integer spin exchanges principal and linking terms.
-By the model's own criteria, a harmonic kernel difference and the phase-averaged $3{:}1$ split, C5 is preferred; at the emission phase its three principal terms are equal.
-Confronted with nucleon data, numerical coincidences with QCD fractions carry no weight (random fractions match as often), the $3{:}1$ split is kinematic, the neutron lifetime is not a beat of detuned kernels, the principal terms are not valence quarks, and an interference-visibility mechanism proposed earlier for the electron cannot be carried to the nucleon's principal terms, since neutron interferometers reach a contrast of $0.92$.
-What survives is a consistent ledger and two measurable doors: the total gravitational $D$-term of the nucleon, which could decide an open fourfold ambiguity in the model's boundary stress, and the neutron magnetic moment read as a cross-term quantity.
-No parameter is fitted, no new number is claimed, and all statements are checked by a script supplied with the paper.
+The chain has two links rather than three because the end-to-end interference carries the same index as the middle term and is absorbed into it; identities of odd degree such as the $\cos^6$ one cannot support a symmetric chain, because every term of odd degree pairs an even with an odd exponent.
+C5 preserves by construction the harmonic kernel difference and the phase-averaged $3{:}1$ split of the electron, and we adopt it as the main candidate; at the emission phase its three principal terms are equal.
+Confronted with nucleon data, numerical coincidences with QCD fractions carry no weight (random fractions match about as often), the $3{:}1$ split is kinematic, the neutron lifetime is not a beat of detuned kernels, the principal terms are not valence quarks, and an interference-visibility mechanism proposed earlier for the electron cannot be carried to the nucleon's end terms, since neutron interferometers reach a contrast of $0.92$.
+What survives is a consistent ledger and two measurable doors: the total gravitational $D$-term of the nucleon, which bears on a factor-of-four ambiguity in the model's boundary stress once a spatial distribution is specified, and the neutron magnetic moment read as a cross-term quantity.
+No parameter is fitted, no new number is claimed, and the algebra and the quoted numbers are checked by a script supplied with the paper.
 \end{abstract}
 
 \maketitle
@@ -119,26 +78,27 @@ The 0-Sphere model describes the electron as two separated kernels that exchange
 E_0=E_0\left[\cos^4\tfrac{\theta}{2}+\sin^4\tfrac{\theta}{2}+\tfrac12\sin^2\theta\right],
 \label{eq:E0}
 \end{equation}
-in which the two fourth-power terms are the thermal potential energies $\mathrm{TPE}_A$ and $\mathrm{TPE}_B$ of kernels $A$ and $B$, and the cross term is the kinetic energy $\mathrm{KE}$ of the photon sphere that carries energy between them~\cite{ref:p10,ref:p65}. As mathematics, Eq.~\eqref{eq:E0} is the expansion of $1=(\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2})^2$ and says nothing; all physics lies in the assignment of its terms and in the reading of $\theta$ as an internal time~\cite{ref:trunks}.
+in which the two fourth-power terms are the thermal potential energies $\mathrm{TPE}_A$ and $\mathrm{TPE}_B$ of kernels $A$ and $B$, and the cross term is the kinetic energy $\mathrm{KE}$ of the photon sphere that carries energy between them~\cite{ref:p10,ref:p65}. As mathematics, Eq.~\eqref{eq:E0} is the expansion of $1=(\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2})^2$ and says nothing; all physics lies in the assignment of its terms and in the reading of $\theta$ as an internal time~\cite{ref:p65}. Whether $E_0$ is $mc^2$ or $2mc^2$ is an open bookkeeping question of the series~\cite{ref:p65}; the algebra below concerns only the fractions of $E_0$ and does not depend on the answer.
 
-For the proton, an earlier paper of the series~\cite{ref:p61} applied the bridge equation $\gamma=1+|a|$ of the model~\cite{ref:p10,ref:p62} to the proton's anomalous magnetic moment and obtained a kernel rest mass $m_p/\gamma_p\approx336$~MeV inside the constituent-quark band. That paper treated the proton as a single kernel oscillator and left its internal structure, and the connection to the strong sector, to future work. The present note asks the next question: can the identity itself be extended so that it has three principal terms, as for three constituents, and two terms between them that play the role of the interactions? We call the three terms \emph{principal} and the two \emph{linking}.
+For the proton, an earlier paper of the series~\cite{ref:p61} applied the bridge equation $\gamma=1+|a|$ of the model~\cite{ref:p10,ref:p62} to the proton's anomalous magnetic moment and obtained a kernel rest mass $m_p/\gamma_p\approx336$~MeV, that is $m_p$ divided by $\mu_p/\mu_N$, inside the constituent-quark band. That paper treated the proton as a single kernel oscillator and left its internal structure, and the connection to the strong sector, to future work. The present note asks the next question: can the identity itself be extended so that it has three principal terms, as for three constituents, and two terms between them that play the role of the interactions? We call the three terms \emph{principal} and the two \emph{linking}.
 
 The note reports four results.
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-\item \emph{Classification.} Among all identities with positive integer coefficients up to the twelfth power, exactly two five-term identities are symmetric under exchange of the kernels and alternate strictly between principal and linking terms (Sec.~\ref{sec:enum}).
-\item \emph{Two chains.} One (P4) is the squared identity and the spin-2 coherent state; the other (C5) resolves only the carrier and keeps the electron's kernels (Sec.~\ref{sec:chains}). The model's own criteria prefer C5.
-\item \emph{Why three plus two.} The end-to-end interference is absorbed into the middle principal term; odd powers cannot carry a symmetric chain (Secs.~\ref{sec:threeplustwo}--\ref{sec:odd}).
+\item \emph{Classification.} Among all identities with positive integer coefficients up to the twelfth power, exactly two five-term identities are symmetric under exchange of the kernels and alternate strictly between principal and linking terms, in the sense made precise in Theorem~\ref{thm:two} (Sec.~\ref{sec:enum}).
+\item \emph{Two chains.} One (P4) is the squared identity and the spin-2 coherent state; the other (C5) resolves only the carrier and keeps the electron's kernels (Sec.~\ref{sec:chains}). We adopt C5 as the main candidate because it leaves the electron's kernels untouched.
+\item \emph{Why three plus two.} The end-to-end interference is absorbed into the middle principal term; identities of odd degree cannot carry a symmetric chain (Secs.~\ref{sec:threeplustwo}--\ref{sec:odd}).
 \item \emph{Confrontation.} Several tempting readings are closed by external data, each with the type of its closure; what survives is a consistent ledger and two measurable doors (Secs.~\ref{sec:confront}--\ref{sec:survive}).
 \end{enumerate}
 
-We do not derive the nucleon from the model, and the note contains no new number to be compared with experiment. It fixes the algebra, closes readings that would otherwise be retried, and states in advance what a future computation has to reproduce (Sec.~\ref{sec:concl}).
+We do not derive the nucleon from the model, and the note contains no new number to be compared with experiment. It fixes the algebra, closes readings that would otherwise be retried, and states what a future computation would have to specify and reproduce (Sec.~\ref{sec:concl}).
 
-\paragraph{Conventions.} The angle $\theta$ is the angle of Eq.~\eqref{eq:E0}, read in the model as internal time. The amplitudes $\cos\frac{\theta}{2}$ and $\sin\frac{\theta}{2}$ are half-angle quantities with period $4\pi$ (the $720^\circ$ of a spinor); the occupations $c\equiv\cos^2\frac{\theta}{2}=\frac{1}{2}(1+\cos\theta)$ and $s\equiv\sin^2\frac{\theta}{2}$ obey $c+s=1$; the difference $D\equiv c-s=\cos\theta$ is a full-angle quantity; and the cross term $2cs=\frac12\sin^2\theta$ is written with the full angle, which is the double of the half angle. We write $\mathrm{TPE}\equiv c^2+s^2$ and $\mathrm{KE}\equiv2cs$. Reference~\cite{ref:p38} uses an angle equal to $\theta/2$, and part of the working notes~\cite{ref:trunks} uses the amplitude angle; in those conventions every multiple angle below appears doubled. A monomial $c^is^j$ is called \emph{principal} if $i$ and $j$ are both even (a square, like $\mathrm{TPE}$), \emph{linking} if both are odd (a cross term, like $\mathrm{KE}$), and \emph{mixed} otherwise.
+\paragraph{Conventions.} The angle $\theta$ is the angle of Eq.~\eqref{eq:E0}, read in the model as internal time. The amplitudes $\cos\frac{\theta}{2}$ and $\sin\frac{\theta}{2}$ are half-angle quantities with period $4\pi$ (the $720^\circ$ of a spinor); the occupations $c\equiv\cos^2\frac{\theta}{2}=\frac{1}{2}(1+\cos\theta)$ and $s\equiv\sin^2\frac{\theta}{2}$ obey $c+s=1$; the difference $D\equiv c-s=\cos\theta$ is a full-angle quantity; and the cross term $2cs=\frac12\sin^2\theta$ is written with the full angle, which is the double of the half angle. We write $\mathrm{TPE}\equiv c^2+s^2$ and $\mathrm{KE}\equiv2cs$. Reference~\cite{ref:p38} uses an angle equal to $\theta/2$; in that convention every multiple angle below appears doubled. A monomial $c^is^j$ is called \emph{principal} if $i$ and $j$ are both even (a square, like $\mathrm{TPE}$), \emph{linking} if both are odd (a cross term, like $\mathrm{KE}$), and \emph{mixed} otherwise.
 
 \section{All Identities up to the Twelfth Power}
 \label{sec:enum}
 
 \subsection{A finite search}
+\label{sec:search}
 
 Consider identities
 \begin{equation}
@@ -156,7 +116,7 @@ the cubic analogue of Eq.~\eqref{eq:E0}. Every monomial of odd total degree $i+j
 
 \begin{theorem}
 \label{thm:two}
-Among the identities~\eqref{eq:general} with five terms and $N\le6$ (powers up to $\cos^{12}$), exactly two are (a) symmetric under $c\leftrightarrow s$, (b) made only of principal and linking terms, and (c) strictly alternating principal--linking--principal--linking--principal in order of the cosine share $i/(i+j)$:
+Among the identities~\eqref{eq:general} with five terms and $N\le6$ (powers up to $\cos^{12}$), exactly two are (a) symmetric under $c\leftrightarrow s$, (b) made only of principal and linking terms, and (c) strictly alternating principal--linking--principal--linking--principal when ordered by the cosine share $i/(i+j)$, the five shares being distinct:
 \begin{align}
 \mathrm{C5}:&\quad c^2+2c^3s+4c^2s^2+2cs^3+s^2=1,
 \label{eq:C5}\\
@@ -165,9 +125,16 @@ Among the identities~\eqref{eq:general} with five terms and $N\le6$ (powers up t
 \end{align}
 \end{theorem}
 
-\begin{proof}[Sketch]
-The middle term must be the only symmetric principal monomial available, $c^2s^2$. With $x\equiv cs$ the symmetric sums are $c^2+s^2=1-2x$, $c^4+s^4=1-4x+2x^2$, $c^6+s^6=1-6x+9x^2-2x^3$, $c^3s+cs^3=x(1-2x)$ and $c^5s+cs^5=x(1-4x+2x^2)$. The coefficient of the end terms is fixed to one by evaluating at $c=1$. The coefficients of $x$, $x^2$ and $x^3$ vanish only for ends $c^2$ with links $2c^3s$ and middle $4c^2s^2$, and for ends $c^4$ with links $4c^3s$ and middle $6c^2s^2$; every other combination leaves an $x^3$ term. The exhaustive search of Sec.~II\,A confirms the statement (check H1 of the verification script).
+\begin{proof}
+At $c=1$, $s=0$ only pure powers of $c$ survive, so exactly one term is a pure power $c^k$, and its coefficient is one; by (a) and (b) the end terms are $c^{2p}$ and $s^{2p}$ with $p\le3$. The middle term is its own mirror image and principal, hence $m\,c^2s^2$ for $N\le6$. The links are mirror images, $l\,(c^is^j+c^js^i)$ with $i>j$ both odd. Put $x\equiv cs$, so that
+\begin{align}
+c^2+s^2&=1-2x,\qquad c^4+s^4=1-4x+2x^2,\notag\\
+c^6+s^6&=1-6x+9x^2-2x^3 .\notag
+\end{align}
+The ends contribute $-2p\,x$ at first order, which only links with $j=1$ can cancel, since $j\ge3$ begins at $x^3$. The links are therefore $l\,x\,(c^{2r}+s^{2r})$ with $r\in\{1,2\}$ and $l=2p$. At third order the ends give $0$, $0$, $-2$ for $p=1,2,3$ and the links give $0$ for $r=1$ and $4p$ for $r=2$; the sum vanishes only for $r=1$ and $p\in\{1,2\}$. The second order then fixes the middle coefficient, $m=4$ for $p=1$ and $m=6$ for $p=2$, which are C5 and P4.
 \end{proof}
+
+An independent search over the symmetric identities up to $N=6$ gives the same two (check H1). The alternation condition (c) carries much of the weight: $c^4+s^4+3cs+c^3s+cs^3=1$, for example, is symmetric and made only of principal and linking terms, but its order is principal--linking--linking--linking--principal. Once the shape of the chain is fixed, the coefficients follow from linear equations; that they are integers is then a result, not a restriction.
 
 \section{The Two Chains}
 \label{sec:chains}
@@ -262,8 +229,7 @@ P4, $m=-2$
 & $\frac{35}{128}-\frac{7}{16}\cos\theta+\frac{7}{32}\cos2\theta-\frac{1}{16}\cos3\theta+\frac{1}{128}\cos4\theta$ \\
 \addlinespace[0.2cm]
 \bottomrule
-\end{tabular}
-\vspace{0.2cm}
+\end{tabular}\par\vspace{0.3cm}
 \begin{minipage}{0.95\textwidth}
 \justifying\footnotesize
 The angle $\theta$ is that of Eq.~\eqref{eq:E0}. Fourth powers carry the half angle $\theta/2$; the cross term $\sin^2\theta$ carries the full angle. The electron's terms stop at $\cos2\theta$; both five-term chains stop at $\cos4\theta$. The constant terms are the phase averages. Only the middle terms contain even harmonics alone (period $\pi$); the ends and links contain odd harmonics (period $2\pi$). In an angle equal to $\theta/2$, as used in Ref.~\cite{ref:p38}, every harmonic number is doubled. Checks H4--H9 and H15.
@@ -282,7 +248,7 @@ The angle $\theta$ is that of Eq.~\eqref{eq:E0}. Fourth powers carry the half an
 \end{minipage}
 \end{figure*}
 
-\paragraph{Why C5 is preferred.} Three criteria of the model separate the chains. First, the kernel difference of C5 is $\mathrm{TPE}_A-\mathrm{TPE}_B=D=\cos\theta$, exactly harmonic, so the gradient relation $\partial_\theta(\mathrm{TPE}_B-\mathrm{TPE}_A)=E_0\sin\theta$ of Ref.~\cite{ref:p1} is untouched, whereas P4 acquires a third harmonic with $a_3/a_1=1/7$; harmonicity is the second of the two criteria that select the degree of the electron identity in the working notes~\cite{ref:trunks}. Second, the phase averages of C5 are $\frac38,\frac{5}{64},\frac{3}{32},\frac{5}{64},\frac38$, so that the middle term and the links average to exactly $\frac14$, the electron's $\langle\mathrm{KE}\rangle$, and the $3{:}1$ split between kernels and carrier survives; no subset of the P4 averages $\frac{35}{128},\frac{5}{32},\frac{9}{64},\frac{5}{32},\frac{35}{128}$ adds up to $\frac14$. Among the even binomials $(c+s)^{2m}$ the principal average $\langle N\rangle=\frac12[1+\binom{2m}{m}4^{-m}]$ equals $\frac34$ only for $m=1$. Third, in the language of seats: the electron needs a carrier seat because its two kernels are separated; if the carrier itself becomes localized, transport between kernel and carrier needs two further seats, and C5 adds exactly these three while P4 also re-splits the kernels. The third criterion is a reading; the first two are algebra.
+\paragraph{Why C5 is the main candidate.} Two algebraic properties and one reading separate the chains. The first two follow from the way C5 is built, by leaving the kernels alone and dividing only $\mathrm{KE}$; they are therefore a statement of what C5 preserves, not independent evidence for it. First, the kernel difference of C5 is $\mathrm{TPE}_A-\mathrm{TPE}_B=D=\cos\theta$, exactly harmonic, so the gradient relation $\partial_\theta(\mathrm{TPE}_B-\mathrm{TPE}_A)=\sin\theta$, in units of $E_0$, of Ref.~\cite{ref:p1} is untouched, whereas P4 acquires a third harmonic with $a_3/a_1=1/7$. Second, the phase averages of C5 are $\frac38,\frac{5}{64},\frac{3}{32},\frac{5}{64},\frac38$, so that the middle term and the links average to exactly $\frac14$, the electron's $\langle\mathrm{KE}\rangle$, and the $3{:}1$ split between kernels and carrier survives; no subset of the P4 averages $\frac{35}{128},\frac{5}{32},\frac{9}{64},\frac{5}{32},\frac{35}{128}$ adds up to $\frac14$. Among the even binomials $(c+s)^{2m}$ the principal average $\langle N\rangle=\frac12[1+\binom{2m}{m}4^{-m}]$ equals $\frac34$ only for $m=1$. Third, in the language of seats: the electron needs a carrier seat because its two kernels are separated; if the carrier itself becomes localized, transport between kernel and carrier needs two further seats, and C5 adds exactly these three while P4 also re-splits the kernels. This third point is a reading. We adopt C5 for these reasons and keep P4 as the alternative.
 
 \paragraph{Three equal seats at the emission phase.} At $\theta=\pi/2$, where the carrier term is largest and where the model places its emission events~\cite{ref:p58}, the C5 terms are $\frac14,\frac18,\frac14,\frac18,\frac14$: three equal principal terms and two equal links. The P4 terms there are $\frac{1}{16},\frac14,\frac38,\frac14,\frac{1}{16}$.
 
@@ -305,12 +271,12 @@ Square any three-seat identity $n_++n_0+n_-=1$ and group the six products by the
 \end{align}
 The end-to-end interference $2n_+n_-$ has $M=0$ and joins the middle principal term. On the electron's seats, $n_+=c^2$, $n_0=2cs$, $n_-=s^2$, which satisfy $n_0^2=4n_+n_-$ (the Hardy--Weinberg relation of population genetics~\cite{ref:hardy}), the five groups are exactly the terms of P4, with the middle term $6c^2s^2=4c^2s^2+2c^2s^2$, the carrier squared plus the end-to-end interference in the ratio $2{:}1$. In group language, the square of a spin-1 coherent state has no spin-0 component: the projection $(2x_+x_--x_0^2)/\sqrt3$ with $(x_+,x_0,x_-)=(c,\sin\theta/\sqrt2,s)$ vanishes identically, which is why the count is five and not six. In C5 the end-to-end interference does not appear at all.
 
-The static three-quark potential of lattice QCD is of the $Y$ type, a Coulomb sum plus a linear term proportional to the minimal total length of the flux tubes~\cite{ref:takahashi01,ref:takahashi02}. When one angle of the quark triangle exceeds $120^\circ$, the junction of the $Y$ sits on that quark and the flux tube consists of two segments. The three-plus-two chain is the algebraic image of this configuration, the absorption of the end-to-end interference into the middle term corresponding to the junction sitting on the middle quark. This is an analogy, not a derivation; a general configuration, with the junction inside the triangle, cannot be represented by a binomial in two occupations and needs three independent occupations (Sec.~\ref{sec:survive}).
+The static three-quark potential of lattice QCD is of the $Y$ type, a Coulomb sum plus a linear term proportional to the minimal total length of the flux tubes~\cite{ref:takahashi01,ref:takahashi02}. When one angle of the quark triangle exceeds $120^\circ$, the junction of the $Y$ sits on that quark and the flux tube consists of two segments. The three-plus-two chain resembles this configuration, the absorption of the end-to-end interference into the middle term corresponding to the junction sitting on the middle quark. This is an analogy, not a derivation; a general configuration, with the junction inside the triangle, cannot be represented by a binomial in two occupations and needs three independent occupations (Sec.~\ref{sec:survive}).
 
-\subsection{Odd powers cannot carry a symmetric chain}
+\subsection{Identities of odd degree cannot carry a symmetric chain}
 \label{sec:odd}
 
-The principal/linking parity of the spin-$j$ row is $(-1)^{j-m}$. Exchange of the kernels sends $m\to-m$, and the parity is invariant only when $2j$ is even. For the spin-$\frac32$ row ($\cos^6$ level) the exchange turns the end term $\cos^6\frac{\theta}{2}$ into the position of a link. Hence no identity built on $\cos^6$-level terms, including Eq.~\eqref{eq:cubic}, can carry a chain that is symmetric under exchange of the kernels. An earlier objection in the working notes, that the two middle terms of $(n_A+n_B)^3$ are an asymmetric pair rather than two symmetric carriers~\cite{ref:trunks}, is exactly this half-integer exchange: it holds for odd degree and is lifted for even degree, where the two links of a chain are mirror images of each other by construction.
+A term $c^{j+m}s^{j-m}$ of the spin-$j$ row has exponents that add up to $2j$. If $2j$ is even, both exponents have the same parity, every term is principal or linking, and the exchange of the kernels, $m\to-m$, preserves the type. If $2j$ is odd, one exponent is even and the other odd, and every term is mixed in the sense of Sec.~\ref{sec:intro}. Sorting the terms by the parity of the sine exponent alone, $(-1)^{j-m}$, does not help: the exchange then turns each end into the position of a link, as it turns $\cos^6\frac{\theta}{2}$ into $\sin^6\frac{\theta}{2}$ in the spin-$\frac32$ row. Hence no identity built on $\cos^6$-level terms, including Eq.~\eqref{eq:cubic}, can carry a chain that is symmetric under exchange of the kernels. This restates, for the coherent-state rows, the parity count of Sec.~\ref{sec:search}. The two middle terms of $(c+s)^3$ are an asymmetric pair for the same reason, whereas the two links of a chain of even degree are mirror images of each other.
 
 \subsection{Two series}
 
@@ -326,7 +292,7 @@ opens the carrier $k$ times, a truncated geometric series; it alternates $k+2$ p
 
 \subsection{Numerical coincidences carry no weight}
 
-QCD offers many fractions of the nucleon: the decomposition of the mass at $\mu=2$~GeV into quark condensate $9(2)(1)\%$, quark energy $33(4)(4)\%$, gluon field energy $37(5)(4)\%$ and trace anomaly $23(1)(1)\%$~\cite{ref:ji95,ref:chiqcd}; momentum fractions $\langle x\rangle_q=0.618(60)$ and $\langle x\rangle_g=0.427(92)$, the quark spin $\Delta\Sigma=0.382(30)$ and $J_g=0.187(46)(10)$~\cite{ref:etmc}; the gravitational form factors $A_q(0)=0.510(25)$ and $A_g(0)=0.501(27)$~\cite{ref:hps}; and the asymptotic gluon momentum fraction $16/(16+3n_f)$~\cite{ref:esw}. The two chains and the electron identity offer, through phase averages, values at the equator, values at the reading of Sec.~\ref{sec:doors} and sums of terms, 97 distinct fractions. Against 14 such QCD numbers, 70 pairs agree to within $5\%$ and every one of the 14 numbers is hit. Replacing the 97 model fractions by as many uniform random numbers gives on average $58.8$ such pairs and hits $13.3$ of the 14 numbers. A match such as the C5 middle average $\frac{3}{32}=0.094$ against the quark condensate $9(2)\%$ is therefore expected by chance, and no numerical agreement at this level is evidence (check H11). A comparison becomes meaningful only after the model states which observable, at which scale $\mu$, a linking term measures; scale-independent quantities are the totals and the asymptotic fractions.
+QCD offers many fractions of the nucleon: the decomposition of the mass at $\mu=2$~GeV into quark condensate $9(2)(1)\%$, quark energy $32(4)(4)\%$, gluon field energy $36(5)(4)\%$ and trace anomaly $23(1)(1)\%$~\cite{ref:ji95,ref:chiqcd}; momentum fractions $\langle x\rangle_q=0.618(60)$ and $\langle x\rangle_g=0.427(92)$, the quark spin $\Delta\Sigma=0.382(30)$ and $J_g=0.187(46)(10)$~\cite{ref:etmc}; the gravitational form factors $A_q(0)=0.510(25)$ and $A_g(0)=0.501(27)$~\cite{ref:hps}; and the asymptotic gluon momentum fraction $16/(16+3n_f)$~\cite{ref:esw}. The two chains and the electron identity offer, through phase averages, values at the equator, values at the reading of Sec.~\ref{sec:doors}, sums of terms and the averages of Sec.~\ref{sec:three}, 97 distinct fractions between $0.02$ and $0.98$. Against 14 such QCD numbers (those above, with $J_g$ taken relative to $\frac12$, the asymptotic fraction for $n_f=3,4,5$, and the trace part $\frac14$), 72 pairs agree to within $5\%$ and every one of the 14 numbers is hit. Replacing the 97 model fractions by as many uniform random numbers gives on average $58.5$ such pairs, with a standard deviation of $8.5$, and hits $13.3$ of the 14 numbers; the observed count is not a significant excess. A match such as the C5 middle average $\frac{3}{32}=0.094$ against the quark condensate $9(2)\%$ is therefore expected by chance, and no numerical agreement at this level is evidence (check H11). A comparison becomes meaningful only after the model states which observable, at which scale $\mu$, a linking term measures; scale-independent quantities are the totals and the asymptotic fractions.
 
 \subsection{The 3:1 split is kinematic}
 
@@ -334,27 +300,28 @@ The C5 ledger keeps the electron's average $3{:}1$ between kernels and carrier, 
 
 \subsection{The neutron lifetime is not a beat}
 
-In the model, normalization of the identity is equivalent to equal kernel frequencies, and detuned kernels produce a beat~\cite{ref:trunks}. Reading the proton--neutron difference as a detuning and the neutron lifetime $\tau_n=878.4$~s~\cite{ref:pdg} as the beat period requires $\Delta\omega/\omega=2\pi/(\omega\tau_n)=5.0\times10^{-27}$ with $\hbar\omega=m_nc^2$, whereas the mass splitting gives $(m_n-m_p)/m_n=1.38\times10^{-3}$~\cite{ref:codata}; the beat period would be $3.2\times10^{-21}$~s. The reading misses by $23$ orders of magnitude and is closed numerically, as the same reading was for the muon (check H12).
+If the two kernels have different frequencies, with amplitudes $\cos(\omega_At/2)$ and $\sin(\omega_Bt/2)$, the sum of the occupations is $1+\frac12(\cos\omega_At-\cos\omega_Bt)$. It equals one at all times only for $\omega_A=\omega_B$; otherwise the identity is modulated at the beat frequency $\Delta\omega=|\omega_A-\omega_B|$. Reading the proton--neutron difference as such a detuning and the neutron lifetime $\tau_n=878.4$~s~\cite{ref:pdg} as the beat period requires $\Delta\omega/\omega=2\pi/(\omega\tau_n)=5.0\times10^{-27}$ with $\hbar\omega=m_nc^2$, whereas the mass splitting gives $(m_n-m_p)/m_n=1.38\times10^{-3}$~\cite{ref:codata}; the beat period would be $3.2\times10^{-21}$~s. The reading misses by $23$ orders of magnitude and is closed numerically (check H12).
 
-\subsection{Interference visibility}
+\subsection{Interference visibility of the end terms}
+\label{sec:vis}
 
-Reference~\cite{ref:p38}, following Ref.~\cite{ref:p4}, reads the two kernels as two interfering beams of unequal intensities and obtains, for internal phases that are not controlled at emission, the phase-averaged visibility $\langle V\rangle=\sqrt2-1=0.414$. Applied to the end terms of the nucleon chains, the same mechanism gives $\langle V\rangle=\sqrt2-1$ for C5, whose ends are the electron's kernels, and $0.2346$ for P4. Neutrons in perfect-crystal silicon interferometers, emitted with uncontrolled internal phase, reach a fringe contrast of $0.92$~\cite{ref:huber}. The mechanism therefore cannot be carried to the principal terms of a nucleon chain with uniformly distributed internal phase (check H14). Visibilities above $0.414$ are also reported for electrons, both in vacuum and in solid-state interferometers~\cite{ref:trunks}. We therefore regard $\sqrt2-1$ as the value for a uniform internal phase, not as a universal limit, and we leave open the possibility that experimental conditions bias the internal phase. Since the spread of flight times exceeds the internal period by more than four orders of magnitude, such a bias could not be set at emission; it would have to arise at the beam splitter itself, which would then select or lock the internal phase of the passing particle. Whether a mechanism of this kind exists, and how it would depend on the splitter field, is open and must be stated before it is compared with data.
+Reference~\cite{ref:p38}, following Ref.~\cite{ref:p4}, reads the two kernels of the electron as two interfering beams of unequal intensities and obtains, for a uniformly distributed internal phase, the phase-averaged visibility $\langle V\rangle=\sqrt2-1=0.414$. If the same mechanism is applied to the end terms of the nucleon chains, it gives $\sqrt2-1$ for C5, whose ends have the form of the electron's kernels, and $0.2346$ for P4. Neutrons in a perfect-crystal silicon interferometer reach a fringe contrast of $0.92$~\cite{ref:huber}. With a uniformly distributed internal phase, the mechanism therefore cannot be carried to the end terms of a nucleon chain (check H14). This closes a reading of the nucleon chain; the electron case is outside the scope of this note.
 
 \subsection{Principal terms are not valence quarks}
 
-With a single angle the chain passes, over one internal cycle, from one body ($\theta=0$ and $\pi$, all energy in one end term) to three equal bodies (the equator) and back (Fig.~\ref{fig:five}). The principal terms are seats of energy, not constituents that are always present, as the three valence quarks of a baryon are. A single angle also gives a single degree of freedom: the model's own corollary that the electron identity leaves no room for an independently excitable mode~\cite{ref:trunks} applies unchanged, whereas the nucleon has excited states, the $\Delta(1232)$ $293$~MeV above it and the $N(1440)$~\cite{ref:pdg}. Finally, on the amplitude circle $\varphi=\theta/2$ the principal terms of both chains peak on a lattice of one eighth of a turn, and the set of terms is invariant under $\varphi\to\varphi+\pi/2$ and $\varphi\to-\varphi$ but not under a rotation by one third of a turn (check H16). Fractional charges, which the working notes place on arcs of one third of a turn that close only in threes~\cite{ref:trunks}, cannot sit between the principal terms of a two-kernel chain. Table~\ref{tab:closed} summarizes the closed readings.
+With a single angle the chain passes, over one internal cycle, from one body ($\theta=0$ and $\pi$, all energy in one end term) to three equal bodies (the equator) and back (Fig.~\ref{fig:five}). The principal terms are seats of energy, not constituents that are always present, as the three valence quarks of a baryon are. A single angle also gives a single degree of freedom: all five terms are functions of $\theta$ alone, so none of them can be excited independently of the others, whereas the nucleon has excited states, the $\Delta(1232)$ $293$~MeV above it and the $N(1440)$~\cite{ref:pdg}. Finally, on the amplitude circle $\varphi=\theta/2$ the principal terms of both chains peak on a lattice of one eighth of a turn, and the set of terms is invariant under $\varphi\to\varphi+\pi/2$ and $\varphi\to-\varphi$ but not under a rotation by one third of a turn (check H16). A reading in which fractional charges are arcs of one third of a turn that close only in threes therefore cannot place them between the principal terms of a two-kernel chain. Table~\ref{tab:closed} summarizes the closed readings.
 
 \begin{table*}[t!]
 \centering
 \caption{\textbf{Readings of the five-term chain that are closed, with the type of closure}}
 \label{tab:closed}
 \renewcommand{\arraystretch}{1.4}
-\begin{tabular}{p{5.4cm}p{7.6cm}p{2.5cm}}
+\begin{tabular}{@{}p{5.2cm}@{\hspace{0.6cm}}p{7.4cm}@{\hspace{0.6cm}}p{2.4cm}@{}}
 \toprule
 \textbf{Reading} & \textbf{Result} & \textbf{Closure} \\
 \midrule
 Fractions of the chain equal QCD fractions of the nucleon
-& 97 model fractions against 14 QCD numbers give 70 pairs within $5\%$; random fractions give $58.8$ pairs and hit $13.3$ of 14 numbers
+& 97 model fractions against 14 QCD numbers give 72 pairs within $5\%$; random fractions give $58.5\pm8.5$
 & Statistics \\
 \addlinespace[0.3cm]
 The $3{:}1$ kernel--carrier split is the traceless--trace split of QCD
@@ -382,11 +349,10 @@ Fractional charges are arcs between principal terms
 & Domain \\
 \addlinespace[0.2cm]
 \bottomrule
-\end{tabular}
-\vspace{0.2cm}
+\end{tabular}\par\vspace{0.3cm}
 \begin{minipage}{0.95\textwidth}
 \justifying\footnotesize
-Closure types follow the working notes~\cite{ref:trunks}: a closure by kinematics or statistics does not move with further development of the model, whereas a closure by measurement or by structure can move if the assignment of the terms changes. The visibility row assumes a uniform internal phase; a bias of the phase by the beam splitter is left open (Sec.~IV\,D).
+A closure by kinematics or statistics does not move with further development of the model, whereas a closure by measurement or by structure can move if the assignment of the terms changes. ``Domain'' marks a question that lies outside what a two-kernel chain can represent. The visibility row assumes a uniformly distributed internal phase (Sec.~\ref{sec:vis}).
 \end{minipage}
 \end{table*}
 
@@ -395,35 +361,52 @@ Closure types follow the working notes~\cite{ref:trunks}: a closure by kinematic
 
 \subsection{A consistent ledger}
 
-Read as a ledger of the nucleon's rest energy, C5 is consistent with the following, none of which is a test. (i) It is symmetric under exchange of the kernels, so proton and neutron share one ledger; their mass difference of $1.293$~MeV, $1.4\times10^{-3}$ of the mass, lies outside the identity, as isospin breaking lies outside the isospin-symmetric limit. (ii) It keeps the electron's two kernels, so the protected winding number of the working notes, which gives an integer charge whenever the kernels are locked and the identity normalized~\cite{ref:trunks}, applies unchanged and gives the proton its unit charge; the neutral neutron requires a second, closed layer whose placement in the middle seat of C5 is a candidate reading only. (iii) The double cover ($720^\circ$) does not depend on the degree of the identity, so the chain is consistent with a spin-$\frac12$ nucleon. (iv) It refines, and does not replace, the single kernel oscillator of Ref.~\cite{ref:p61}: the principal terms are seats of energy, not three particles of $336$~MeV each. (v) A locked chain has no internal decay channel, consistent with the stability of the proton; the decay of the neutron lies outside the identity. (vi) The boundary stress of the model, $\langle S\rangle$, is negative over the whole cycle and largest in magnitude at $\theta=\pi/2$~\cite{ref:trunks}, where C5 has three equal seats, and the nucleon's total $D$-term is negative as well; this is a qualitative agreement only.
+Read as a ledger of the nucleon's internal energy, C5 is consistent with the following, none of which is a test. (i) It is symmetric under exchange of the kernels, so proton and neutron share one ledger; their mass difference of $1.293$~MeV, $1.4\times10^{-3}$ of the mass, lies outside the identity, as isospin breaking lies outside the isospin-symmetric limit. (ii) It keeps the electron's two kernels, so the protected winding number $\pm1$ that Ref.~\cite{ref:p65} identifies with charge for locked kernels is compatible with the unit charge of the proton; the neutral neutron needs a further ingredient that the chain does not supply. (iii) The double cover ($720^\circ$) does not depend on the degree of the identity, so the chain is consistent with a spin-$\frac12$ nucleon. (iv) It refines, and does not replace, the single kernel oscillator of Ref.~\cite{ref:p61}: the principal terms are seats of energy, not three particles of $336$~MeV each. (v) A locked chain has no internal decay channel, consistent with the stability of the proton; the decay of the neutron lies outside the identity. (vi) The boundary stress $S$ derived in Sec.~\ref{sec:doors} is, for slow kernels, negative over the whole cycle and largest in magnitude at $\theta=\pi/2$, where C5 has three equal seats, and the nucleon's total $D$-term is negative as well; this is a qualitative agreement only.
 
 \subsection{Two doors to measured quantities}
 \label{sec:doors}
 
-\paragraph{The total D-term.} Among the gravitational form factors of the nucleon, the total $D(0)$ is the one global quantity not fixed by a conservation law~\cite{ref:ps18}; it is scheme- and scale-independent. Lattice QCD gives $D(0)=-3.87(97)$ in a dipole fit and $-3.35(58)$ in a $z$-expansion fit, with quark and gluon parts $-1.30(49)$ and $-2.57(84)$ at $\mu=2$~GeV~\cite{ref:hps}, and the quark part has been extracted from deeply virtual Compton scattering~\cite{ref:burkert}. In the model, the tensor-virial boundary term is $\langle S\rangle=-\frac{E_0}{2}[1+\frac{405\pi^2}{256}\beta^2]=-0.513\,E_0$ when the kernels are read as matter and $-2E_0$ when they are read as radiation~\cite{ref:trunks}: a factor of four that the electron cannot decide, because the electron's $D$-term is not measured. The nucleon's is. Rebuilding the tensor virial on the C5 configuration, with the kernel length $\hbar/(m_0c)\approx0.59$~fm of Ref.~\cite{ref:p61}, would turn the boundary stress, a zeroth moment, into the $r^2$ moment of the pressure that defines $D$, and compare it with a scale-independent number. This is the measurable door we propose. A first step towards it is the reading $\cos\theta=1/\gamma_p$, borrowed from the static mixing angle of the working notes with $\gamma_p=1+a_p=2.7928$~\cite{ref:p61}: $D=0.358$, $\theta=69.0^\circ$ (an amplitude angle of $34.5^\circ$), and C5 terms $0.461,0.201,0.190,0.045,0.103$ (Fig.~\ref{fig:five}). The reading raises its own question, whether the part of $a_p$ that comes from the structure of a composite particle must be removed before the bridge equation is applied, as for a bound electron.
+\paragraph{The total D-term.} Among the gravitational form factors of the nucleon, the total $D(0)$, not to be confused with the difference $D=\cos\theta$, is the one global quantity not fixed by a conservation law~\cite{ref:ps18}; it is scheme- and scale-independent. Lattice QCD gives $D(0)=-3.87(97)$ in a dipole fit and $-3.35(58)$ in a $z$-expansion fit, with quark and gluon parts $-1.30(49)$ and $-2.57(84)$ at $\mu=2$~GeV~\cite{ref:hps}, and the quark part has been extracted from deeply virtual Compton scattering~\cite{ref:burkert}. 
 
-\paragraph{The neutron magnetic moment.} The working notes state that the magnetic moment of a neutral system exists only as a cross term between two subsystems~\cite{ref:trunks}. Applied to the neutron, $\mu_n=-1.913\,\mu_N$~\cite{ref:codata} would live in the links of C5, the kernel--carrier products. The target is the ratio $\mu_n/\mu_p=-0.685$, close to the value $-\frac23$ of the SU(6) quark model~\cite{ref:blp}. No number follows until the coupling of the winding number to the electromagnetic potential, open in the model, is written.
+In the model the corresponding quantity is a boundary stress. For a bounded region the local conservation laws give the scalar virial relation $\ddot M=2\int T^{ii}\,d^3x+S$, where $M=\int T^{00}r^2d^3x/c^2$ and $S$ is the contribution of the boundary; over a cycle, $\langle S\rangle=-2\langle\int T^{ii}d^3x\rangle$. The carrier, read as radiation, is traceless and contributes its whole energy to the integral, with the average $\langle\mathrm{KE}\rangle=\frac14E_0$. If the kernels are read as matter, they contribute only through their bulk motion, and
+\begin{equation}
+\langle S\rangle_{\mathrm{matter}}=-\tfrac12E_0\qquad(\text{slow kernels});
+\label{eq:Smatter}
+\end{equation}
+if they are read as radiation as well, the integral is the total energy and
+\begin{equation}
+\langle S\rangle_{\mathrm{radiation}}=-2E_0 .
+\label{eq:Srad}
+\end{equation}
+For slow kernels $\ddot M$ is of second order in their velocity, and the matter reading gives $S(\theta)=-2\,\mathrm{KE}=-E_0\sin^2\theta$ at each phase. The factor of four between Eqs.~\eqref{eq:Smatter} and~\eqref{eq:Srad} cannot be decided on the electron, because the electron's $D$-term is not measured. The nucleon's is known from lattice QCD. The value~\eqref{eq:Smatter} cannot be taken over as it stands: Ref.~\cite{ref:p61} assigns the proton an internal velocity of $0.898\,c$, for which the bulk motion of the kernels is not a small correction.
+
+The boundary stress is a zeroth moment, whereas $D$ is the $r^2$ moment of the pressure. Relating the two requires the spatial distribution of the five terms, which the identity does not contain. The kernel length $\hbar/(m_0c)\approx0.59$~fm of Ref.~\cite{ref:p61} sets a scale but not a profile, and the profile must be fixed independently, and to better than a factor of four, before the comparison can separate the two readings. This is the measurable door we propose, and the missing step is named here.
+
+A first step towards it is a choice of phase. For a Dirac state the ratio of rest energy to total energy, $1/\gamma$, fixes the mixing angle of its components; by analogy we read $\cos\theta=1/\gamma_p$ with $\gamma_p=1+a_p=2.7928$~\cite{ref:p61}. This gives $D=\cos\theta=0.358$, $\theta=69.0^\circ$ (an amplitude angle of $34.5^\circ$), and C5 terms $0.461,0.201,0.190,0.045,0.103$ (Fig.~\ref{fig:five}). It is a reading and is not derived. It raises its own question, whether the part of $a_p$ that comes from the structure of a composite particle must be removed before the bridge equation is applied.
+
+\paragraph{The neutron magnetic moment.} The two kernels of a neutral system carry no net winding, and one may read its magnetic moment as a cross term between two subsystems. This is a reading that we do not derive. Applied to the neutron, it would place $\mu_n=-1.913\,\mu_N$~\cite{ref:codata} in the links of C5, the kernel--carrier products. The target is the ratio $\mu_n/\mu_p=-0.685$, close to the value $-\frac23$ of the SU(6) quark model~\cite{ref:blp}. No number follows until the coupling of the winding number to the electromagnetic potential, open in the model, is written.
 
 \subsection{Three kernels}
+\label{sec:three}
 
-The readings closed in Sec.~\ref{sec:confront} for structural reasons, excitations, fractional charges and the general $Y$ configuration, share one remedy: three independent occupations, a point on the sphere $S^2$ of three real amplitudes rather than on the curve $n_0^2=4n_+n_-$ of the electron's seats. Off that curve the end-to-end interference separates from the middle term and the square of the identity has six independent terms; averaged uniformly over the sphere, the principal terms take $\frac35$ and the links $\frac25$. A reading in which the ground state lies on the curve and excitations leave it is natural, but its energy cost is not contained in the identity, and the old caution of the working notes applies: three kernels with locked frequencies favor the wrong baryons by many orders of magnitude~\cite{ref:trunks}.
+The readings closed in Sec.~\ref{sec:confront} for structural reasons, excitations, fractional charges and the general $Y$ configuration, share one remedy: three independent occupations, a point on the sphere $S^2$ of three real amplitudes rather than on the curve $n_0^2=4n_+n_-$ of the electron's seats. Off that curve the end-to-end interference separates from the middle term and the square of the identity has six independent terms; averaged uniformly over the sphere, the principal terms take $\frac35$ and the links $\frac25$. A reading in which the ground state lies on the curve and excitations leave it is natural, but its energy cost is not contained in the identity, and whether three kernels can stay locked is not examined here.
 
 \section{Conclusion}
 \label{sec:concl}
 
-The energy identity of the 0-Sphere model admits, among all identities with positive integer coefficients up to the twelfth power, exactly two five-term chains with three principal and two linking terms: the squared identity P4, a spin-2 coherent state, and the carrier-resolved identity C5, which keeps the electron's kernels. The model's own criteria prefer C5. The chain has two links because the end-to-end interference is absorbed into the middle term, and odd powers cannot carry it at all. Confronted with nucleon data, the chain closes several tempting readings, each with a stated type of closure, and leaves a consistent ledger and two measurable doors.
+The energy identity of the 0-Sphere model admits, up to the twelfth power, exactly two symmetric five-term chains in which three principal and two linking terms alternate: the squared identity P4, a spin-2 coherent state, and the carrier-resolved identity C5, which keeps the electron's kernels. C5 is adopted as the main candidate because it preserves the electron's harmonic kernel difference and $3{:}1$ average by construction. The chain has two links because the end-to-end interference is absorbed into the middle term, and identities of odd degree cannot carry it at all. Confronted with nucleon data, the chain closes several tempting readings, each with a stated type of closure, and leaves a consistent ledger and two measurable doors.
 
-We state in advance what would remove the C5 reading of the nucleon. If a computation of the nucleon's total $D$-term from the C5 configuration, with the kernel length of Ref.~\cite{ref:p61} and no adjustable parameter, falls outside the lattice range of Ref.~\cite{ref:hps}, the C5 ledger is excluded as a description of the nucleon; if it falls inside, the same computation decides between the matter and radiation readings of the kernels. Until then this note adds no number, only the algebra and the closures on which such a computation has to stand.
+The note does not yet contain a test of C5. A test would be a computation of the nucleon's total $D$-term from the C5 configuration with the kernel length of Ref.~\cite{ref:p61} and a spatial distribution fixed beforehand on independent grounds. If such a computation fell outside the lattice range of Ref.~\cite{ref:hps}, the C5 ledger with that distribution would be excluded as a description of the nucleon; if only one of the two readings of the kernels fell inside, the computation would decide between them. Without the distribution the comparison can be adjusted and decides nothing. Until then this note adds no number, only the algebra and the closures on which such a computation has to stand.
 
 \appendix
 
 \section{Verification Map}
 \label{app:verify}
 
-All statements are checked by the script \texttt{verify71.py} supplied with this paper, identical to the verification script of the working-notes session record~\cite{ref:session}; it uses \texttt{sympy} and \texttt{mpmath} and prints 47 checks. H1: enumeration of the identities~\eqref{eq:general} and Theorem~\ref{thm:two}. H2: Wigner $d$-functions for spin $1$, $\frac32$, $2$ and the exchange parity. H3: the grouping~\eqref{eq:Mgroup}, the ratio $2{:}1$ and the vanishing spin-0 component. H4: Eqs.~\eqref{eq:NLP4}, \eqref{eq:NLC5}, the two readings $(\mathrm{TPE}+\mathrm{KE})^2$ and $\mathrm{TPE}+\mathrm{KE}(\mathrm{TPE}+\mathrm{KE})$, and the series~\eqref{eq:Cseries}. H5: phase averages and the $3{:}1$ subsets. H6: harmonics of the end and link differences. H7: the mechanical reading~\eqref{eq:mech} and the generalized virial. H8: the equator. H9: the reading $\cos\theta=1/\gamma_p$. H10: averages over $S^2$. H11: the look-elsewhere test. H12: the neutron beat. H13: the exchange of the middle terms of the cubic. H14: visibilities. H15: Table~\ref{tab:terms}. H16: the symmetry of the terms on the amplitude circle.
+The algebra and the numbers quoted in the text are checked by the script \texttt{verify.py} supplied with this paper; it uses \texttt{sympy} and \texttt{mpmath} and prints 60 checks. Figure~\ref{fig:five} is drawn by \texttt{make\_figure.py}. Measured values are entered as constants from the cited sources. H1: enumeration of the identities~\eqref{eq:general} and Theorem~\ref{thm:two}. H2: Wigner $d$-functions for spin $1$, $\frac32$, $2$ and the exchange parity. H3: the grouping~\eqref{eq:Mgroup}, the ratio $2{:}1$ and the vanishing spin-0 component. H4: Eqs.~\eqref{eq:NLP4}, \eqref{eq:NLC5}, the two readings $(\mathrm{TPE}+\mathrm{KE})^2$ and $\mathrm{TPE}+\mathrm{KE}(\mathrm{TPE}+\mathrm{KE})$, and the series~\eqref{eq:Cseries}. H5: phase averages and the $3{:}1$ subsets. H6: harmonics of the end and link differences. H7: the mechanical reading~\eqref{eq:mech} and the generalized virial. H8: the equator. H9: the reading $\cos\theta=1/\gamma_p$. H10: averages over $S^2$. H11: the look-elsewhere test. H12: the occupations of detuned kernels and the neutron beat. H13: the exchange of the middle terms of the cubic. H14: visibilities. H15: Table~\ref{tab:terms}. H16: the symmetry of the terms of both chains on the amplitude circle. H17: the boundary stress and the remaining numbers quoted in the text.
 
 \begin{acknowledgments}
-This note grew out of the working notes of the series, where the identity algebra and its open branches are kept, and it relies on the precision with which earlier papers stated what they had not shown. Large language models (Claude, Anthropic) assisted with the enumeration, the numerical checks, the figure and the drafting. Their role was supportive; the physical content, the choices of reading, and the responsibility for every statement rest with the author.
+The conception of this note, the framing of its questions and every decision to adopt or reject a result are the author's. The note grew out of working sessions with the language model Claude (Anthropic), which drafted the manuscript, proposed derivations and literature precedents, prepared the figure, and carried out the enumeration and the numerical checks. Every derivation adopted here was checked by the author and is reproduced by the verification script deposited with this note.
 \end{acknowledgments}
 
 \begin{thebibliography}{99}
@@ -442,11 +425,6 @@ Zenodo (2024), \href{https://doi.org/10.5281/zenodo.17764997}{doi:10.5281/zenodo
 S.~Hanamura,
 \emph{From Zero and One to the Electron: Path-Connectedness, the Double Cover, and the Geometric Origin of the Quartic Energy in the 0-Sphere Model},
 Zenodo (2026), \href{https://doi.org/10.5281/zenodo.23257458}{doi:10.5281/zenodo.23257458}.
-
-\bibitem{ref:trunks}
-S.~Hanamura,
-\emph{0-Sphere Model Working Notes: Trunks T1--T8}, in particular trunk T1 (identity algebra, versions of 2026-09-24 and 2026-10-31), T2 (quantum numbers), T3 ($\beta$ hierarchy) and T4 (internal dynamics),
-GitHub repository HanaTensor/0sm-skills, directory \texttt{trunks} (2026), \href{https://github.com/HanaTensor/0sm-skills}{github.com/HanaTensor/0sm-skills}.
 
 \bibitem{ref:p61}
 S.~Hanamura,
@@ -547,9 +525,9 @@ S.~Hanamura,
 Zenodo (2019), \href{https://doi.org/10.5281/zenodo.17759699}{doi:10.5281/zenodo.17759699}.
 
 \bibitem{ref:huber}
-M.~G.~Huber, I.~Taminiau, D.~G.~Cory, B.~Heacock, D.~Sarenac, R.~Valdillez, and D.~A.~Pushin,
-\emph{Achieving a near-ideal silicon crystal neutron interferometer using sub-micron fabrication techniques},
-\href{https://arxiv.org/abs/2402.16127}{arXiv:2402.16127} (2024).
+M.~G.~Huber, B.~Heacock, I.~Taminiau, D.~G.~Cory, D.~Sarenac, R.~Valdillez, and D.~A.~Pushin,
+\emph{Achieving a near-ideal silicon crystal neutron interferometer using submicrometer fabrication techniques},
+Phys.~Rev.~Research \textbf{6}, 043079 (2024).
 
 \bibitem{ref:burkert}
 V.~D.~Burkert, L.~Elouadrhiri, and F.~X.~Girod,
@@ -560,11 +538,6 @@ Nature \textbf{557}, 396 (2018).
 M.~A.~B.~B\'eg, B.~W.~Lee, and A.~Pais,
 \emph{SU(6) and electromagnetic interactions},
 Phys.~Rev.~Lett.~\textbf{13}, 514 (1964).
-
-\bibitem{ref:session}
-S.~Hanamura,
-\emph{0-Sphere Model Working Notes: Session Record ``Five-Term Model for the Nucleon'' (2026-10-31) and Verification Script},
-GitHub repository HanaTensor/0sm-skills, directory \texttt{trunks}, files \texttt{SESSION-\allowbreak 2026-\allowbreak 10-\allowbreak 31-\allowbreak nucleon-\allowbreak five-\allowbreak term.md} and \texttt{SESSION-\allowbreak 2026-\allowbreak 10-\allowbreak 31-\allowbreak nucleon-\allowbreak five-\allowbreak term-\allowbreak verification.py} (2026), \href{https://github.com/HanaTensor/0sm-skills}{github.com/HanaTensor/0sm-skills}.
 
 \end{thebibliography}
 
